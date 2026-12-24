@@ -3,7 +3,7 @@ __pycache__/
 .venv/
 *.egg-info/
 results/
-data/
+/data/
 work/extracted/Suy tim*
 build/
 dist/

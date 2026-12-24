@@ -1,0 +1,133 @@
+{
+  "hfref": {
+    "facts": {
+      "tuoi": 67,
+      "gioi_tinh": "Nam",
+      "chieu_cao": {
+        "value": 168,
+        "unit": "cm"
+      },
+      "can_nang": {
+        "value": 65,
+        "unit": "kg"
+      },
+      "ext.current_hf_symptoms": true,
+      "ext.prior_hf_symptoms": true,
+      "ext.symptom_assessment_complete": true,
+      "ext.structural_abnormality": true,
+      "ext.hf_confirmed": true,
+      "ext.chronic_hf": true,
+      "ext.clinically_stable": true,
+      "ext.no_severe_contraindications": true,
+      "ext.congestion": true,
+      "ext.care_setting": "OUTPATIENT",
+      "nyha": "II",
+      "sieu_am_tim_ef": {
+        "ef": {
+          "value": 35,
+          "unit": "%",
+          "observed_at": "2026-11-22T08:00:00+07:00"
+        }
+      },
+      "bnp_ntprobnp": {
+        "ntprobnp": {
+          "value": 650,
+          "unit": "pg/mL",
+          "observed_at": "2026-11-22T08:00:00+07:00"
+        }
+      },
+      "dien_giai": {
+        "k": {
+          "value": 4.2,
+          "unit": "mmol/L",
+          "observed_at": "2026-11-22T08:00:00+07:00"
+        }
+      }
+    },
+    "medications": [],
+    "synthetic": true
+  },
+  "acei_arni": {
+    "facts": {
+      "ext.medications_complete": true,
+      "ext.hf_confirmed": true
+    },
+    "medications": [
+      {
+        "raw_name": "Enalapril - generic, synthetic",
+        "ingredients": [
+          "enalapril"
+        ],
+        "scope": "HISTORICAL",
+        "mapping_status": "VERIFIED",
+        "last_dose_at": "2026-11-21T08:00:00+07:00"
+      },
+      {
+        "raw_name": "Sacubitril/valsartan - generic, synthetic",
+        "ingredients": [
+          "sacubitril/valsartan"
+        ],
+        "scope": "PLANNED",
+        "mapping_status": "VERIFIED",
+        "first_dose_at": "2026-11-22T08:00:00+07:00"
+      }
+    ],
+    "synthetic": true
+  },
+  "htn_demo": {
+    "disease": "htn",
+    "facts": {
+      "tuoi": 68,
+      "gioi_tinh": "Nam",
+      "bp.systolic": {"value": 168, "unit": "mmHg"},
+      "bp.diastolic": {"value": 102, "unit": "mmHg"},
+      "mach": {"value": 52, "unit": "/min"},
+      "dai_thao_duong": true,
+      "htn.dyslipidemia": true,
+      "htn.gout": true,
+      "labs.potassium": {"value": 5.3, "unit": "mmol/L"},
+      "labs.egfr": {"value": 45, "unit": "mL/min/1.73m2"},
+      "ext.medications_complete": true
+    },
+    "medications": [
+      {"raw_name": "Coversyl Plus (Perindopril + Indapamid)", "ingredients": ["perindopril", "indapamide"], "scope": "CURRENT", "mapping_status": "VERIFIED"},
+      {"raw_name": "Losartan 50mg", "ingredients": ["losartan"], "scope": "PLANNED", "mapping_status": "VERIFIED"},
+      {"raw_name": "Bisoprolol 5mg", "ingredients": ["bisoprolol"], "scope": "CURRENT", "mapping_status": "VERIFIED"}
+    ],
+    "synthetic": true
+  },
+  "dementia_demo": {
+    "disease": "dementia",
+    "facts": {
+      "tuoi": 74,
+      "gioi_tinh": "Nữ",
+      "dem.duration_months": {"value": 14, "unit": "tháng"},
+      "dem.memory_decline": true,
+      "dem.other_domain_decline": true,
+      "dem.adl_iadl_impaired": true,
+      "dem.basic_adl_impaired": false,
+      "dem.delirium": false,
+      "dem.insidious_onset": true,
+      "dem.progressive_decline": true,
+      "dem.other_cause_evident": false,
+      "dem.mmse": {"value": 21, "unit": "điểm"},
+      "dem.basic_labs_complete": true,
+      "dem.mri_available": true,
+      "dem.mri_contraindicated": false,
+      "dem.imaging_atrophy": true,
+      "dem.core1_positive": true,
+      "dem.core2_tau_stage": "INTERMEDIATE",
+      "dem.apoe4_carrier": true,
+      "dem.bpsd_psychosis_agitation": true,
+      "dem.nonpharm_tried": false,
+      "dem.drug_allergy_or_ci": false,
+      "ext.medications_complete": true
+    },
+    "medications": [
+      {"raw_name": "Donepezil 5mg", "ingredients": ["donepezil"], "scope": "CURRENT", "mapping_status": "VERIFIED"},
+      {"raw_name": "Lecanemab (dự kiến)", "ingredients": ["lecanemab"], "scope": "PLANNED", "mapping_status": "VERIFIED"},
+      {"raw_name": "Quetiapine 25mg", "ingredients": ["quetiapine"], "scope": "PLANNED", "mapping_status": "VERIFIED"}
+    ],
+    "synthetic": true
+  }
+}

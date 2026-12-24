@@ -1,0 +1,18 @@
+{
+  "fields": 206,
+  "mapping": 29,
+  "rules": 23,
+  "tests": 40,
+  "diagrams": 15,
+  "coverage": {
+    "SOURCE_COLUMN": 2,
+    "PARTIAL_SOURCE": 14,
+    "DERIVED": 1,
+    "MANUAL_OR_INTEGRATION": 119,
+    "PARTIAL_RULE_SPEC": 34,
+    "NOT_IMPLEMENTED": 30,
+    "MODEL_VIEW": 5,
+    "WORKFLOW": 1
+  },
+  "blocks": 189
+}

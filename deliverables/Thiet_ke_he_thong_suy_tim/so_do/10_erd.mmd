@@ -1,0 +1,14 @@
+erDiagram
+  Patient ||--o{ Encounter : has
+  Encounter ||--o{ ImportRow : sourced_by
+  ImportBatch ||--o{ ImportRow : contains
+  Encounter ||--o{ Observation : has
+  Encounter ||--o{ MedicationStatement : has
+  Encounter ||--o{ FeatureSnapshot : freezes
+  FeatureSnapshot ||--o{ InferenceRun : evaluated_by
+  RuleSet ||--o{ RuleVersion : contains
+  RuleSet ||--o{ InferenceRun : pins_bundle
+  InferenceRun ||--o{ ModelResult : creates
+  InferenceRun ||--o{ RuleEvaluation : traces
+  InferenceRun ||--o{ Recommendation : suggests
+  Recommendation ||--o{ ClinicalDecision : reviewed_by

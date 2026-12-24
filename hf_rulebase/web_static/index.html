@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Không gian nhập liệu và kiểm chứng mô hình rule-based hỗ trợ suy tim.">
+  <title>HF Workspace · Hỗ trợ suy tim</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b54'/%3E%3Cpath d='M5 17h6l3-7 4 14 3-7h6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <aside class="sidebar">
+    <a class="brand" href="#case" aria-label="HF Workspace, trang ca bệnh">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 17h7l3-8 4 15 3-7h7"/></svg></span>
+      <span>HF Workspace<small>CDSS ĐA BỆNH LÃO KHOA</small></span>
+    </a>
+    <nav aria-label="Điều hướng chính">
+      <a href="#case" data-page="case" class="nav-link active"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M8 10h8M8 14h5M8 18h7"/></svg>Ca bệnh</a>
+      <a href="#import" data-page="import" class="nav-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M4 14v6h16v-6"/></svg>Nhập Excel</a>
+      <a href="#rules" data-page="rules" class="nav-link"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h8v9M6 9v9h9"/></svg>Bộ quy tắc</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <span class="local-label"><span class="local-dot"></span>Xử lý cục bộ</span>
+      <p>Không lưu bệnh án trên máy chủ. Tải JSON nếu cần giữ lại.</p>
+      <span class="version">3 bệnh lý · 106 luật · Nghiên cứu</span>
+    </div>
+  </aside>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="breadcrumb">HF Workspace<span>/</span><strong id="breadcrumb-current">Ca bệnh</strong></div>
+      <div class="topbar-right">
+        <span class="badge amber">Bản nghiên cứu · Cần bác sĩ rà soát</span>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div id="global-error" class="error-banner" role="alert" tabindex="-1" hidden></div>
+      <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+
+      <section id="page-case" class="page">
+        <div class="page-head">
+          <div>
+            <h1>Đánh giá ca bệnh</h1>
+            <p id="case-origin">Nhập trực tiếp hoặc mở một lượt khám từ trang Nhập Excel.</p>
+          </div>
+          <div class="heading-actions">
+            <div class="disease-switcher" role="tablist" aria-label="Chọn mô hình bệnh lý">
+              <button type="button" role="tab" data-disease="hf" aria-selected="true">Suy tim</button>
+              <button type="button" role="tab" data-disease="htn" aria-selected="false">Tăng huyết áp</button>
+              <button type="button" role="tab" data-disease="dementia" aria-selected="false">Sa sút trí tuệ</button>
+            </div>
+            <button type="button" class="button secondary" id="load-demo">Dùng ca mẫu</button>
+            <button type="button" class="button quiet" id="new-case">Làm mới</button>
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <div class="case-column">
+            <section class="panel case-panel">
+              <div class="panel-heading compact">
+                <div class="step-tabs" role="tablist" aria-label="Nhóm thông tin ca bệnh">
+                  <button type="button" role="tab" id="step-tab-0" aria-selected="true" aria-controls="step-0" data-step="0"><span>1</span>Chẩn đoán</button>
+                  <button type="button" role="tab" id="step-tab-1" aria-selected="false" aria-controls="step-1" data-step="1" tabindex="-1"><span>2</span>Xét nghiệm</button>
+                  <button type="button" role="tab" id="step-tab-2" aria-selected="false" aria-controls="step-2" data-step="2" tabindex="-1"><span>3</span>Điều trị</button>
+                  <button type="button" role="tab" id="step-tab-3" aria-selected="false" aria-controls="step-3" data-step="3" tabindex="-1"><span>4</span>An toàn thuốc</button>
+                </div>
+                <span class="badge neutral" id="draft-badge">Bản nháp</span>
+              </div>
+
+              <div id="patient-strip" class="patient-strip" hidden></div>
+
+              <form id="case-form" novalidate>
+                <div id="form-errors" class="error-banner" role="alert" tabindex="-1" hidden></div>
+                <div id="step-0" class="form-step" role="tabpanel" aria-labelledby="step-tab-0"></div>
+                <div id="step-1" class="form-step" role="tabpanel" aria-labelledby="step-tab-1" hidden></div>
+                <div id="step-2" class="form-step" role="tabpanel" aria-labelledby="step-tab-2" hidden></div>
+                <div id="step-3" class="form-step" role="tabpanel" aria-labelledby="step-tab-3" hidden></div>
+                <div class="form-actions">
+                  <span id="filled-count">0 dữ kiện đã nhập</span>
+                  <div class="button-row">
+                    <button type="button" class="button quiet" id="previous-step" hidden>Model trước</button>
+                    <button type="submit" class="button primary" id="evaluate-button">Đánh giá Model 1</button>
+                    <button type="button" class="button secondary" id="next-step">Sang Model 2 →</button>
+                  </div>
+                </div>
+              </form>
+            </section>
+
+            <details class="panel advanced-panel">
+              <summary>Nhập / xuất JSON nâng cao<span>Tùy chọn</span></summary>
+              <div class="details-body">
+                <p>Nạp JSON sẽ thay thông tin của ca hiện tại.</p>
+                <label for="case-json">Ca bệnh JSON</label>
+                <textarea id="case-json" rows="7" spellcheck="false" placeholder='{"facts": {}, "medications": []}'></textarea>
+                <div class="button-row">
+                  <button type="button" class="button secondary" id="apply-json">Nạp vào biểu mẫu</button>
+                  <button type="button" class="button quiet" id="download-case">Tải ca JSON</button>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <aside id="results-panel" class="panel results-column" aria-labelledby="results-heading">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker" id="results-kicker">Model 1 · Chẩn đoán</span>
+                <h2 id="results-heading" tabindex="-1">Chưa phân tích</h2>
+              </div>
+              <button type="button" class="button secondary btn-sm" id="download-result" disabled>Tải JSON</button>
+            </div>
+            <div id="stale-banner" class="notice amber-notice" hidden>Dữ liệu vừa thay đổi — bấm nút đánh giá để cập nhật kết quả Model hiện tại.</div>
+            <div id="results-empty" class="empty-results">
+              <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h4l2.5-6 3 12L16 12h4"/></svg></div>
+              <strong>Đánh giá lần lượt từng Model (1 → 4)</strong>
+              <p>Nhập thông tin ở tab hiện tại rồi bấm <strong>Đánh giá</strong> để xem riêng kết quả Model này trước khi chuyển sang Model tiếp theo.</p>
+            </div>
+            <div id="results-body" hidden>
+              <div id="alerts-container"></div>
+              <div id="result-highlights" class="result-highlights"></div>
+              <div id="model-output" class="model-output"></div>
+              <details class="result-details">
+                <summary>Giải thích 23 quy tắc<span id="rules-summary-count"></span></summary>
+                <div class="details-body">
+                  <div class="toolbar compact-toolbar">
+                    <label class="filter-label">Hiển thị<select id="result-rule-filter"><option value="matched">Chỉ luật khớp</option><option value="all">Tất cả 23 luật</option><option value="unknown">Thiếu dữ liệu</option></select></label>
+                  </div>
+                  <div id="result-rules-list"></div>
+                </div>
+              </details>
+              <details class="result-details">
+                <summary>Dữ liệu chuẩn hóa & nguồn gốc<span id="normalized-count"></span></summary>
+                <div class="details-body">
+                  <div class="search-field"><label class="sr-only" for="fact-search">Tìm dữ kiện chuẩn hóa</label><input id="fact-search" type="search" placeholder="Tìm theo tên biến hoặc nhãn…"></div>
+                  <div id="normalized-data"></div>
+                </div>
+              </details>
+              <details class="result-details">
+                <summary>Dữ kiện còn thiếu<span id="missing-count"></span></summary>
+                <div id="missing-list" class="details-body"></div>
+              </details>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="page-import" class="page" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Nhập dữ liệu Excel</h1>
+            <p>Hỗ trợ trực tiếp tệp <code>Suy tim.xlsx</code> (tới 15 MB · 50.000 dòng), tự tách đơn vị xét nghiệm và nhận bối cảnh khám.</p>
+          </div>
+        </div>
+
+        <div class="import-grid">
+          <section class="panel upload-panel" id="dropzone">
+            <div class="upload-symbol"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 21V6m-6 6 6-6 6 6M6 21v6h20v-6"/></svg></div>
+            <h2>Kéo thả hoặc chọn tệp .xlsx</h2>
+            <p>Tự đọc HuyetApTamThu, HuyetApTamTruong, Mach, MDRD, NTProBNp, Creatinin, Na, K.</p>
+            <div class="upload-actions">
+              <label class="button secondary file-label" for="excel-file">Chọn tệp Excel<input type="file" id="excel-file" accept=".xlsx" class="sr-only"></label>
+              <button type="button" class="button primary" id="import-button" disabled>Đọc dữ liệu</button>
+            </div>
+            <div id="selected-file" class="file-description">Chưa chọn tệp</div>
+            <div class="import-settings">
+              <label class="checkbox-label"><input type="checkbox" id="group-by-patient" checked>Gom các lần khám cùng Số vào viện (<code>SoVaoVien</code>) thành 1 hồ sơ (lấy giá trị mới nhất)</label>
+              <label class="checkbox-label"><input type="checkbox" id="default-vn-units" checked>Áp dụng đơn vị chuẩn VN cho cột thiếu đơn vị (cm, kg, pg/mL, umol/L, mmol/L, /min)</label>
+              <details>
+                <summary>Tùy chọn nâng cao (Sheet / Profile JSON)</summary>
+                <div class="settings-fields">
+                  <div class="field"><label for="sheet-name">Tên sheet <span>(để trống = sheet đầu tiên)</span></label><input id="sheet-name" placeholder="Sheet1"></div>
+                  <div class="field"><label for="profile-json">Profile JSON <span>(tùy chọn, ghi đè mặc định)</span></label><textarea id="profile-json" rows="4" spellcheck="false" placeholder='{"version":"v1","units":{},"blood_pressure_mapping":null}'></textarea></div>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <aside class="panel import-guide">
+            <h2>Quy trình xử lý</h2>
+            <ol class="guide-steps">
+              <li><strong>Đọc tệp nguồn</strong><p>Chọn <code>Suy tim.xlsx</code> rồi bấm <strong>Đọc dữ liệu</strong>. Đơn vị trong ô xét nghiệm được tự động chuẩn hóa.</p></li>
+              <li><strong>Tìm & lọc nhanh</strong><p>Lọc theo Mã HS (<code>SoVaoVien</code>), tên thuốc, lượt có NT-proBNP hoặc lượt có cảnh báo.</p></li>
+              <li><strong>Mở ca hoặc chạy cả lô</strong><p>Bấm <strong>Mở ca</strong> để phân tích ngay trên màn hình Ca bệnh, hoặc bấm <strong>Đánh giá cả lô</strong> để thống kê toàn tệp.</p></li>
+            </ol>
+          </aside>
+        </div>
+
+        <section id="import-preview" class="panel" hidden>
+          <div class="panel-heading">
+            <div><h2>Danh sách lượt khám</h2><p id="import-summary"></p></div>
+            <div class="button-row">
+              <button type="button" class="button quiet" id="download-import">Tải JSON</button>
+              <button type="button" class="button primary" id="batch-button">Đánh giá cả lô</button>
+            </div>
+          </div>
+          <div class="toolbar">
+            <label class="search-field"><span class="sr-only">Tìm theo mã hồ sơ hoặc số dòng</span><input id="row-search" type="search" placeholder="Tìm theo Mã HS (SoVaoVien), số dòng, hoặc tên thuốc…"></label>
+            <label class="filter-label">Lọc<select id="row-filter"><option value="all">Tất cả lượt khám</option><option value="ntprobnp">Có NT-proBNP</option><option value="alerts">Có cảnh báo</option><option value="hf">Khớp tiêu chí suy tim</option><option value="errors">Có lỗi nhập</option></select></label>
+            <span id="batch-status" role="status"></span>
+          </div>
+          <section id="batch-statistics" class="batch-statistics" aria-live="polite" hidden></section>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Dòng</th><th>Mã HS</th><th>Ngày khám</th><th>BN</th><th>Chỉ số chính</th><th>Kết quả / Trạng thái</th><th><span class="sr-only">Thao tác</span></th></tr></thead>
+              <tbody id="import-rows"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <button type="button" class="button quiet" id="previous-rows">Trang trước</button>
+            <span id="pagination-label"></span>
+            <button type="button" class="button quiet" id="next-rows">Trang sau</button>
+          </div>
+        </section>
+      </section>
+
+      <section id="page-rules" class="page" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Bộ quy tắc & Từ điển biến</h1>
+            <p id="rules-subtitle">106 quy tắc 4 mô hình (Suy tim · Tăng huyết áp · Sa sút trí tuệ DSM-5 & AA 2024) và từ điển 206 biến suy tim.</p>
+          </div>
+        </div>
+        <section class="panel">
+          <div class="toolbar">
+            <label class="search-field"><span class="sr-only">Tìm quy tắc</span><input id="rule-search" type="search" placeholder="Tìm mã luật, mô hình hoặc nội dung…"></label>
+            <label class="filter-label">Bệnh lý<select id="rule-disease"><option value="hf">Suy tim (23)</option><option value="htn">Tăng huyết áp (26)</option><option value="dementia">Sa sút trí tuệ (57)</option><option value="all">Tất cả (106)</option></select></label>
+            <label class="filter-label">Mô hình<select id="rule-model"><option value="all">Tất cả mô hình</option><option value="1">1 · Chẩn đoán</option><option value="2">2 · Xét nghiệm</option><option value="3">3 · Điều trị</option><option value="4">4 · An toàn thuốc</option></select></label>
+          </div>
+          <div id="rule-catalog"></div>
+        </section>
+        <section class="panel registry-panel">
+          <div class="panel-heading"><div><h2>Từ điển 206 biến</h2><p>141 đầu vào · 65 đầu ra</p></div></div>
+          <div class="toolbar">
+            <label class="search-field"><span class="sr-only">Tìm trong từ điển</span><input id="registry-search" type="search" placeholder="Tìm tên biến hoặc nhãn…"></label>
+            <label class="filter-label">Loại<select id="registry-direction"><option value="all">Tất cả</option><option value="input">Đầu vào</option><option value="output">Đầu ra</option></select></label>
+          </div>
+          <div id="registry-list"></div>
+          <div class="pagination">
+            <button type="button" class="button quiet" id="registry-prev">Trang trước</button>
+            <span id="registry-pagination"></span>
+            <button type="button" class="button quiet" id="registry-next">Trang sau</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>HF Workspace</span>
+      <span>Quy tắc truy vết đầy đủ · Không thay thế chẩn đoán của bác sĩ</span>
+    </footer>
+  </div>
+  <noscript>Vui lòng bật JavaScript để sử dụng giao diện.</noscript>
+</body>
+</html>

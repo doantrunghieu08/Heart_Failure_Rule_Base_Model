@@ -1,0 +1,6 @@
+{
+  "version": "source-Suy-tim-9.11-unconfirmed-v1",
+  "units": {},
+  "blood_pressure_mapping": null,
+  "note": "Chưa xác nhận đơn vị/ánh xạ huyết áp. Không tự coi NgayKham là thời điểm đo. Chỉ khai báo units và blood_pressure_mapping sau khi xác minh nguồn."
+}

@@ -1,0 +1,8 @@
+stateDiagram-v2
+  [*] --> DRAFT
+  DRAFT --> IN_REVIEW: gửi review
+  IN_REVIEW --> DRAFT: cần sửa
+  IN_REVIEW --> APPROVED: clinical approval + tests
+  APPROVED --> ACTIVE: effective_at
+  ACTIVE --> RETIRED: thay thế
+  RETIRED --> ACTIVE: rollback được duyệt

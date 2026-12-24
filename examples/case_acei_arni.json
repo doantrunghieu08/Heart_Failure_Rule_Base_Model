@@ -1,0 +1,23 @@
+{
+  "facts": {
+    "ext.medications_complete": true,
+    "ext.hf_confirmed": true
+  },
+  "medications": [
+    {
+      "raw_name": "Enalapril - generic, synthetic",
+      "ingredients": ["enalapril"],
+      "scope": "HISTORICAL",
+      "mapping_status": "VERIFIED",
+      "last_dose_at": "2026-11-21T08:00:00+07:00"
+    },
+    {
+      "raw_name": "Sacubitril/valsartan - generic, synthetic",
+      "ingredients": ["sacubitril/valsartan"],
+      "scope": "PLANNED",
+      "mapping_status": "VERIFIED",
+      "first_dose_at": "2026-11-22T08:00:00+07:00"
+    }
+  ],
+  "synthetic": true
+}

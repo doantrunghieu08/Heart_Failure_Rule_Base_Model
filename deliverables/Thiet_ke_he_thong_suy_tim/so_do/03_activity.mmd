@@ -1,0 +1,10 @@
+flowchart TD
+  A[Import Excel] --> V[Chuẩn hóa và kiểm tra]
+  B[Nhập tay] --> V
+  V --> Q{Dùng được?}
+  Q -->|Chưa| F[Sửa / lưu nháp]
+  F --> V
+  Q -->|Có hoặc một phần| S[Snapshot bất biến]
+  S --> R[Chạy luật đủ điều kiện]
+  R --> D[Bác sĩ rà soát]
+  D --> E[Ghi quyết định và lịch sử]

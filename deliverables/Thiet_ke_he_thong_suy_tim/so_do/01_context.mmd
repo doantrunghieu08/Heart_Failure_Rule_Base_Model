@@ -1,0 +1,6 @@
+flowchart LR
+  N[Người nhập] -->|Excel / nhập tay| S[CDSS suy tim]
+  H[HIS / LIS / PACS tương lai] -.->|Dữ liệu cấu trúc| S
+  S -->|Kết quả và giải thích| B[Bác sĩ]
+  B -->|Quyết định| S
+  C[Chuyên gia] -->|Luật đã duyệt| S

@@ -1,0 +1,8 @@
+{
+  "name": "hf-clinical-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:web": "node --test tests/web_ui.test.mjs"
+  }
+}

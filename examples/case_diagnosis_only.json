@@ -1,0 +1,9 @@
+{
+  "facts": {
+    "kho_tho_khi_gang_suc": true,
+    "ext.structural_abnormality": true,
+    "echo.ef": {"value": 35, "unit": "%"}
+  },
+  "medications": [],
+  "synthetic": true
+}

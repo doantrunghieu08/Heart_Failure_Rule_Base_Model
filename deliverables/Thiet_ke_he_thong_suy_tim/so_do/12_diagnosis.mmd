@@ -1,0 +1,10 @@
+flowchart TD
+  S{Triệu chứng hiện tại hoặc tiền sử?} -->|Không đã xác minh| O1{O hoặc Pout?}
+  S -->|Có| O2{O hoặc Pout?}
+  S -->|Chưa rõ| U[Thiếu dữ liệu]
+  O1 -->|Có| B[Stage B dự thảo]
+  O1 -->|Không O và có R| A[Stage A dự thảo]
+  O2 -->|Có| C[Stage C dự thảo]
+  C --> D{NYHA IV và kháng tối ưu?}
+  D -->|Có| SD[Stage D dự thảo]
+  O2 -->|Chưa rõ| U

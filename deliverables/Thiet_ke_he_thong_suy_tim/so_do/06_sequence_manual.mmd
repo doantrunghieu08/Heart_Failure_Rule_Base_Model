@@ -1,0 +1,17 @@
+sequenceDiagram
+  actor B as Bác sĩ
+  participant U as Web UI
+  participant A as API
+  participant O as Orchestrator
+  participant D as Review DB
+  B->>U: Nhập và lưu ca
+  U->>A: Facts thô
+  A-->>U: Validation và revision
+  B->>U: Yêu cầu chạy
+  U->>A: Snapshot + run
+  A->>O: Bundle cố định
+  O->>O: M1, M2, M3 rồi M4
+  O->>D: Lưu kết quả và trace
+  O-->>U: Kết quả + coverage
+  B->>U: Xác nhận / từ chối
+  U->>D: Quyết định theo snapshot

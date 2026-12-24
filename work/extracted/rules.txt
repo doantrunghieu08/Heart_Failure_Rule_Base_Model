@@ -1,0 +1,110 @@
+﻿P1	SUY TIM
+P2	MODEL 1: AI DIAGNOSIS – HỖ TRỢ CHẨN ĐOÁN & PHÂN GIAI ĐOẠN
+P3	1. Luật xác định khả năng mắc và phân giai đoạn suy tim (Stage A-D)
+P4	Luật 1.1 (Stage A - Có nguy cơ suy tim):
+P5	NẾU: Người bệnh không có triệu chứng cơ năng/thực thể của suy tim (Khó thở, mệt mỏi, phù, tĩnh mạch cổ nổi...) VÀ Không có tổn thương cấu trúc/chức năng tim trên siêu âm tim VÀ Có ít nhất một yếu tố nguy cơ (Tăng huyết áp, Đái tháo đường, Béo phì, Bệnh mạch vành, Bệnh thận mạn, hoặc Tiền sử hóa trị độc tim). 
+P6	THÌ: ĐẦU RA = "Có nguy cơ suy tim – Stage A". 
+P7	Luật 1.2 (Stage B - Tiền suy tim / Pre-HF):
+P8	NẾU: Người bệnh không có triệu chứng cơ năng/thực thể của suy tim VÀ Có tổn thương cấu trúc tim trên siêu âm tim (ví dụ: dày thất trái, giãn buồng tim, bệnh van tim) HOẶC tăng nồng độ peptide bài niệu ở trạng thái ngoại trú với chỉ số BNP≥35 pg/mL hoặc NT-proBNP≥125 pg/mL. 
+P9	THÌ: ĐẦU RA = "Pre-HF – Stage B". 
+P10	Luật 1.3 (Stage C - Suy tim có triệu chứng):
+P11	NẾU: Người bệnh hiện tại hoặc tiền sử có triệu chứng cơ năng (Khó thở khi gắng sức/khi nằm, mệt mỏi...) VÀ/HOẶC triệu chứng thực thể (Tĩnh mạch cổ nổi, ran ẩm, phù hai chi dưới...) VÀ Có bằng chứng khách quan bất thường cấu trúc/chức năng tim trên siêu âm VÀ/HOẶC tăng peptide bài niệu ở trạng thái ngoại trú với chỉ số BNP≥35 pg/mL hoặc NT-proBNP≥125 pg/mL.
+P12	THÌ: ĐẦU RA = "Suy tim có triệu chứng – Stage C". 
+P13	Luật 1.4 (Stage D - Suy tim tiến triển/kháng trị):
+P14	NẾU: Người bệnh được phân loại Stage C VÀ Có các triệu chứng suy tim nặng xảy ra ngay cả khi nghỉ ngơi (NYHA IV) VÀ Triệu chứng dai dẳng kháng lại các biện pháp điều trị nội khoa tối ưu. 
+P15	THÌ: ĐẦU RA = "Suy tim tiến triển – Stage D". 
+P16	2. Luật phân loại kiểu hình theo phân suất tống máu (EF)
+P17	Luật 1.5 (Suy tim EF giảm - HFrEF):
+P18	NẾU: Khẳng định chẩn đoán suy tim VÀ Kết quả siêu âm tim có EF≤40%. 
+P19	THÌ: ĐẦU RA = "Suy tim với EF giảm". 
+P20	Luật 1.6 (Suy tim EF giảm nhẹ - HFmrEF):
+P21	NẾU: Khẳng định chẩn đoán suy tim VÀ Kết quả siêu âm tim có EF trong khoảng 41%-49%. 
+P22	THÌ: ĐẦU RA = "Suy tim với EF giảm nhẹ". 
+P23	Luật 1.7 (Suy tim EF bảo tồn - HFpEF):
+P24	NẾU: Có triệu chứng suy tim VÀ Kết quả siêu âm tim có EF≥50%VÀ Có chứng cứ khách quan về bất thường cấu trúc/chức năng tim phù hợp với rối loạn tâm trương/tăng áp lực đổ đầy. 
+P25	THÌ: ĐẦU RA = "Suy tim với EF bảo tồn". 
+P26	3. Luật phân loại bệnh cảnh lâm sàng và Cảnh báo cấp cứu
+P27	Luật 1.8 (Suy tim cấp mới khởi phát hoặc mất bù):
+P28	NẾU: Triệu chứng khó thở, mệt mỏi tiến triển nhanh chóng bắt buộc phải hỗ trợ y tế khẩn cấp/nhập viện VÀ Định lượng peptide bài niệu đạt ngưỡng cấp cứu với chỉ số BNP≥100 pg/mL hoặc NT-proBNP≥300 pg/mL. 
+P29	THÌ: ĐẦU RA = "Suy tim cấp" (Mới khởi phát hoặc đợt cấp mất bù của suy tim mạn). 
+P30	Luật 1.9 (Cảnh báo đỏ - Chuyển ICU/Hồi sức tim mạch):
+P31	NẾU: Bệnh cảnh là Suy tim cấp VÀ Có một trong các dấu hiệu sinh tồn đe dọa tính mạng vượt ngưỡng cắt: 
+P32	Huyết áp tâm thu: <90 mmHg (Sốc tim/Tụt huyết áp). 
+P33	Tần số thở: >25 lan/phut. 
+P34	Nhịp tim: <40 hoặc >130 chu ky/phut. 
+P35	SpO2<90% dù đã thở oxy, HOẶC xuất hiện tình trạng co kéo cơ hô hấp.
+P36	THÌ: ĐẦU RA = "CẢNH BÁO CẤP CỨU: Chuyển ngay người bệnh đến đơn vị hồi sức hoặc chăm sóc tim mạch đặc biệt". 
+P37	MODEL 2: AI LAB/TEST – GỢI Ý CHỈ ĐỊNH CẬN LÂM SÀNG
+P38	1. Luật gợi ý bộ xét nghiệm chẩn đoán ban đầu
+P39	Luật 2.1 (Nghi ngờ suy tim mạn ngoại trú):
+P40	NẾU: Tiếp cận lâm sàng ghi nhận tiền sử, yếu tố nguy cơ hoặc triệu chứng cơ năng/thực thể nghi ngờ suy tim. 
+P41	THÌ: Gợi ý chỉ định mức ưu tiên cao: Điện tâm đồ 12 chuyển đạo, Định lượng Peptide bài niệu (BNP hoặc NT-proBNP), Siêu âm tim qua thành ngực, và X-quang tim phổi thẳng. 
+P42	Luật 2.2 (Sàng lọc ban đầu phân biệt bệnh giả suy tim và bệnh đồng mắc):
+P43	NẾU: Bệnh nhân nghi ngờ suy tim hoặc đã khẳng định suy tim. 
+P44	THÌ: Gợi ý chỉ định bộ xét nghiệm máu thường quy bao gồm: Công thức máu (loại trừ thiếu máu), Urê, Creatinin, eGFR (đánh giá chức năng thận), Điện giải đồ (Natri, Kali), Bilan gan, Đường huyết/HbA1c, TSH (bệnh tuyến giáp), Ferritin và TSAT (xác định thiếu sắt). 
+P45	2. Luật gợi ý thăm dò chuyên sâu tìm nguyên nhân
+P46	Luật 2.3 (Nghi ngờ nguyên nhân Bệnh mạch vành):
+P47	NẾU: Suy tim kiểu hình EF giảm (EF≤40%) VÀ Có đau ngực kiểu mạch vành HOẶC tiền sử nhồi máu cơ tim HOẶC có sóng Q bệnh lý trên ECG.
+P48	THÌ: Gợi ý chỉ định: Chụp cắt lớp vi tính đa dãy (MSCT) động mạch vành (nếu nguy cơ thấp-trung bình) HOẶC Chụp động mạch vành qua da (nếu có đau thắt ngực dù đã tối ưu nội khoa). 
+P49	Luật 2.4 (Nghi ngờ bệnh cơ tim thâm nhiễm/Amyloidosis ở người cao tuổi):
+P50	NẾU: Bệnh nhân lớn tuổi có triệu chứng suy tim kiểu hình EF bảo tồn (EF≥50%) VÀ Phì đại thất trái không giải thích được do tăng huyết áp. 
+P51	THÌ: Gợi ý chỉ định nâng cao: Cộng hưởng từ tim (MRI tim với kỹ thuật LGE) HOẶC Chụp xạ hình xương SPECT với hoạt chất phóng xạ chính xác: Technetium-99m (​99mTc) gắn bisphosphonate. 
+P52	MODEL 3: AI TREATMENT – HỖ TRỢ ĐIỀU TRỊ VÀ CÁ THỂ HÓA
+P53	1. Luật điều trị suy tim mạn phân suất tống máu giảm (EF≤40%) - Thiết lập 4 "Trụ cột"
+P54	Luật 3.1 (Khởi trị 4 nhóm thuốc nền tảng đại diện):
+P55	NẾU: Chẩn đoán là Suy tim mạn giai đoạn C VÀ Kiểu hình EF giảm (EF≤40%) (HFrEF) VÀ Lâm sàng ổn định, không có chống chỉ định nghiêm trọng.
+P56	THÌ: Khuyến cáo kết hợp sớm phác đồ 4 trụ cột (Mức chỉ định Loại I): 
+P57	Nhóm ức chế hệ RAAS: Ưu tiên ARNI (Sacubitril/Valsartan) cho NYHA II-III, hoặc ACE-I (hoặc ARB nếu ho khan/không dung nạp ACE-I). 
+P58	Chẹn beta giao cảm (chọn 1 trong 4 loại: Carvedilol, Metoprolol succinate, Bisoprolol, Nebivolol). 
+P59	Thuốc đối kháng aldosterone (MRA: Spironolactone). 
+P60	Thuốc ức chế SGLT2 (Dapagliflozin hoặc Empagliflozin). 
+P61	Luật 3.2 (Cá thể hóa thuốc lợi tiểu theo tình trạng dịch):
+P62	NẾU: Bệnh nhân suy tim HFrEF VÀ Có triệu chứng thực thể của ứ trệ dịch/sung huyết ngoại biên/sung huyết phổi (Phù mắt cá chân, ran ẩm, tĩnh mạch cổ nổi). 
+P63	THÌ: Đề xuất chỉ định thêm: Lợi tiểu quai (Furosemide đường uống), điều chỉnh liều dựa trên cân nặng và triệu chứng lâm sàng. 
+P64	2. Luật điều trị theo kiểu hình EF giảm nhẹ (HFmrEF) và bảo tồn (HFpEF)
+P65	Luật 3.3 (Điều trị HFmrEF - EF:41-49%):
+P66	NẾU: Suy tim phân nhóm EF từ 41%-49%. 
+P67	THÌ: Đề xuất chỉ định: Lợi tiểu quai nếu có ứ dịch; Ức chế SGLT2 (Empagliflozin/Dapagliflozin) để giảm nhập viện và tử vong tim mạch (Mức khuyến cáo mạnh); Cân nhắc thêm ARNI, ACE-I/ARB, Chẹn beta, MRA tùy theo bệnh đồng mắc (Tăng huyết áp, bệnh mạch vành). 
+P68	Luật 3.4 (Điều trị HFpEF - EF≥50%):
+P69	NẾU: Suy tim phân nhóm EF≥50%. 
+P70	THÌ: Đề xuất chỉ định: Kiểm soát chặt chẽ nguyên nhân/bệnh đồng mắc (đặc biệt là Tăng huyết áp đạt đích, kiểm soát tần số thất trong Rung nhĩ); Lợi tiểu quai giải quyết sung huyết; Ức chế SGLT2 (Empagliflozin/Dapagliflozin) được khuyến cáo chỉ định rõ ràng. 
+P71	3. Luật xử trí suy tim cấp bằng lợi tiểu đường tĩnh mạch (Theo Phác đồ Hình 7)
+P72	Luật 3.5 (Khởi trị lợi tiểu quai tĩnh mạch):
+P73	NẾU: Bệnh cảnh là Suy tim cấp sung huyết. 
+P74	THÌ: Chỉ định Furosemide đường tĩnh mạch ngay. 
+P75	Liều lượng: NẾU bệnh nhân đang uống lợi tiểu quai trước đó →Tiêm tĩnh mạch liều bằng hoặc gấp 2 lần liều uống hàng ngày. NẾU chưa từng dùng lợi tiểu quai →Tiêm tĩnh mạch từ 20mg – 40mg Furosemide. 
+P76	Luật 3.6 (Đánh giá đáp ứng lợi tiểu sau 2-6 giờ để chỉnh liều):
+P77	NẾU: Sau khi tiêm lợi tiểu quai tĩnh mạch, ghi nhận các tiêu chuẩn định lượng lâm sàng kém đáp ứng: 
+P78	Natri nước tiểu sau 2 giờ: <50-70 mEq/L. 
+P79	Thể tích/Tổng lượng nước tiểu tích lũy sau 6 giờ: <600 mL (hoặc tốc độ <100-150 mL/giờ)
+P80	THÌ: Hành động = Tăng gấp đôi liều tiêm tĩnh mạch Furosemide tiếp theo cho đến khi đạt liều tối đa. (NẾU đáp ứng tốt →Lặp lại liều tương tự mỗi 12 giờ cho đến khi hết sung huyết). 
+P81	
+P82	MODEL 4: AI MEDSAFETY – CẢNH BÁO TƯƠNG TÁC & AN TOÀN KÊ ĐƠN
+P83	1. Luật chống chỉ định nghiêm ngặt và ngăn ngừa tai biến thuốc chống suy tim
+P84	Luật 4.1 (An toàn khi chuyển đổi từ ACE-I sang ARNI):
+P85	NẾU: Bác sĩ kê đơn ARNI (Sacubitril/Valsartan) VÀ Trong danh sách thuốc hiện tại của bệnh nhân có ACE-I (Enalapril, Perindopril, Lisinopril, Captopril...). 
+P86	THÌ: Phát cảnh báo MỨC ĐỘ NGHIÊM TRỌNG: Chống chỉ định dùng đồng thời. Bắt buộc yêu cầu bác sĩ cho ngưng thuốc ACE-I ít nhất 36 giờ trước khi bắt đầu liều ARNI đầu tiên để phòng ngừa nguy cơ phù mạch. 
+P87	Luật 4.2 (Kiểm soát Tăng Kali máu và Suy thận cấp do nhóm ức chế RAAS/MRA):
+P88	NẾU: Đơn thuốc có chứa ACE-I, ARB, ARNI HOẶC MRA (Spironolactone) VÀ Xuất hiện ngưỡng sinh hóa báo động: 
+P89	Kali máu vượt ngưỡng: K+>5.0 mmol/L hoặc >5.5 mEq/L. 
+P90	Chức năng thận suy giảm mức báo động: Creatinin>221 μmol/L HOẶC độ lọc cầu thận ước tính eGFR<30 mL/min/1.73m2. 
+P91	THÌ: Phát cảnh báo QUAN TRỌNG/NGHIÊM TRỌNG: Nguy cơ tăng kali máu và suy thận cấp nặng lên. Khuyến nghị giảm liều hoặc tạm ngừng thuốc, đồng thời theo dõi sát điện giải đồ và chức năng thận mỗi 24 - 48 giờ.
+P92	2. Luật cảnh báo các thuốc làm nặng thêm tình trạng suy tim (Chống chỉ định phối hợp)
+P93	Luật 4.3 (Cảnh báo thuốc giữ nước và độc tim):
+P94	NẾU: Bệnh nhân có tiền sử hoặc đang chẩn đoán Suy tim (Bất kể giai đoạn từ A-D) VÀ Đơn thuốc mới xuất hiện một trong các thuốc sau: 
+P95	Thuốc kháng viêm không Steroid (NSAIDs). 
+P96	Thuốc nhóm Corticoid. 
+P97	Thuốc điều trị đái tháo đường nhóm Thiazolidinedione (Rosiglitazone, Pioglitazone). 
+P98	Thuốc chống loạn nhịp nhóm I. 
+P99	THÌ: Phát cảnh báo MỨC ĐỘ QUAN TRỌNG: Các thuốc này gây giữ muối nước, tăng tiền tải, tăng nguy cơ thúc đẩy đợt cấp suy tim mất bù hoặc ảnh hưởng bất lợi đến co bóp cơ tim. Đề xuất bác sĩ xem xét thay thế bằng nhóm thuốc an toàn hơn. 
+P100	3. Luật tối ưu hóa và đơn giản hóa phác đồ cho đối tượng đặc biệt (Người cao tuổi/Frailty)
+P101	Luật 4.4 (Cảnh báo đa thuốc và tụt huyết áp tư thế):
+P102	NẾU: Thỏa mãn các định nghĩa định lượng lão khoa sau: 
+P103	Số lượng thuốc dùng đồng thời vượt ngưỡng đa thuốc: ≥5 thuốc. 
+P104	Bệnh nhân được đánh giá có tình trạng Lão khoa đặc biệt (Frailty, suy giảm nhận thức). 
+P105	Huyết áp tư thế đứng giảm đạt mức: ≥20 mmHg đối với Huyết áp tâm thu. 
+P106	THÌ: ĐỀ XUẤT HỆ THỐNG:
+P107	Ưu tiên đơn giản hóa phác đồ, giảm số lần dùng thuốc trong ngày. 
+P108	Bác sĩ cần rà soát để giảm/ngừng các thuốc không còn chỉ định rõ ràng hoặc có nguy cơ vượt quá lợi ích. 
+P109	Kết hợp hướng dẫn người chăm sóc cùng quản lý và lập lịch dùng thuốc rõ ràng. 
+P110	

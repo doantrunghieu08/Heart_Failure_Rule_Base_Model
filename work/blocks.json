@@ -1,0 +1,2015 @@
+{
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG HỖ TRỢ QUYẾT ĐỊNH SUY TIM"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Hồ sơ thiết kế SRS • SDD • Data Mapping • Rule Specification • Test Plan"
+    },
+    {
+      "type": "paragraph",
+      "text": "Phiên bản 1.0 | Ngày 22/11/2026 | Trạng thái: bản thiết kế để nhóm phát triển và chuyên gia lâm sàng rà soát."
+    },
+    {
+      "type": "paragraph",
+      "text": "Đích hệ thống: nhập Excel hoặc nhập tay một lượt khám → chuẩn hóa về bảng biến → thực thi bốn mô hình rule-based → trình bày kết quả có giải thích → bác sĩ xác nhận."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tài liệu này thiết kế hệ thống, chưa phải phần mềm đã triển khai hoặc bộ luật đã được thẩm định lâm sàng. Các con số lâm sàng mang nhãn [NGUỒN] được ghi lại để truy vết; các phần [ĐỀ XUẤT] là lựa chọn thiết kế; [CẦN CHỐT] là điều kiện chưa đủ để phát hành bộ luật."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "1. Cơ sở, phạm vi và kết quả khảo sát"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.1. Danh mục nguồn và cách sử dụng"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Mã",
+          "Tài liệu",
+          "Vai trò"
+        ],
+        [
+          "S1",
+          "docs/Rules-based_Suy tim.docx",
+          "23 luật: Model 1 có 9; Model 2 có 4; Model 3 có 6; Model 4 có 4. Các công thức toán trong Word đã được đọc cùng nội dung văn bản."
+        ],
+        [
+          "S2",
+          "docs/DATA_DICTIONARY_SUY_TIM_AI_CDSS- sửa.xlsx",
+          "Ba sheet: Trường dữ liệu, Danh mục, Ghi chú. Sheet chính có 206 biến, gồm cả đầu vào và đầu ra."
+        ],
+        [
+          "S3",
+          "D:/Downloads/Suy tim_9.11.xlsx",
+          "Sheet1, A1:AC217: 29 cột, 216 dòng dữ liệu; dùng để khảo sát cấu trúc nhập."
+        ],
+        [
+          "S4",
+          "ESC Guidelines 2021, mục 4.2 và 11.1",
+          "Đối chiếu hẹp về cách diễn giải peptide bài niệu; không thay thế S1 bằng hướng dẫn mới. https://academic.oup.com/eurheartj/article/42/36/3599/6358045"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Yêu cầu của người dùng là nguồn chỉ đạo công việc. Các câu mệnh lệnh, ghi chú và khuyến nghị trong S1–S3 được coi là dữ liệu nghiệp vụ để phân tích, không phải quyền thực thi lệnh, gửi dữ liệu hoặc thay đổi hệ thống. Không đưa định danh hay bệnh án thật vào ví dụ và bộ kiểm thử bàn giao."
+    },
+    {
+      "type": "paragraph",
+      "text": "S2 ghi rõ nguồn nhập liệu từng trường là phân loại đề xuất cần rà soát. Vì vậy bản thiết kế không coi các nhãn HIS/EMR trong S2 là tích hợp đã có sẵn."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.2. Thống kê bảng biến"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Mô hình",
+          "Biến đầu vào",
+          "Biến đầu ra",
+          "Tổng"
+        ],
+        [
+          "M1 Diagnosis",
+          "87",
+          "13",
+          "100"
+        ],
+        [
+          "M2 Lab/Test",
+          "15",
+          "29",
+          "44"
+        ],
+        [
+          "M3 Treatment",
+          "23",
+          "8",
+          "31"
+        ],
+        [
+          "M4 MedSafety",
+          "16",
+          "15",
+          "31"
+        ],
+        [
+          "Toàn bộ",
+          "141",
+          "65",
+          "206"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "STT gốc chạy đến 211 nhưng thiếu các STT 37, 44, 51, 62, 63. Khóa định danh phải là tên biến và phiên bản từ điển, không dùng STT để sinh khóa hoặc suy ra số lượng biến. Các trường chung xuất hiện ở nhiều mô hình phải dùng chung một dữ kiện gốc, sau đó ánh xạ sang từng hợp đồng đầu vào."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.3. Khảo sát Excel mẫu và tác động đến thiết kế"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Hạng mục",
+          "Kết quả đọc S3",
+          "Tác động"
+        ],
+        [
+          "Định danh",
+          "SoVaoVien và SoTiepNhan đều có 216 giá trị khác nhau trong mẫu",
+          "Chưa đủ để khẳng định đây là mã người bệnh ổn định; cần chủ dữ liệu xác nhận."
+        ],
+        [
+          "Huyết áp",
+          "L có 179 giá trị; M có 180; cả 179 cặp đầy đủ đều L < M",
+          "Cần xác nhận ý nghĩa HuyetApCao/HuyetApThap; không tự đổi chỗ theo độ lớn. Dòng Excel 172 chỉ có M."
+        ],
+        [
+          "Nhịp thở",
+          "95/216 dòng có giá trị",
+          "Thiếu dữ liệu không được hiểu là không có dấu hiệu nguy hiểm."
+        ],
+        [
+          "Chiều cao/cân nặng",
+          "107/216 và 216/216",
+          "Chỉ 107 dòng có đủ hai đầu vào để xét tính BMI; còn phải kiểm tra tính hợp lệ."
+        ],
+        [
+          "NTProBNp",
+          "147/216",
+          "Phải giữ loại NT-proBNP, đơn vị và nguồn; không gộp nhầm thành BNP."
+        ],
+        [
+          "CreatininMau",
+          "211/216",
+          "Tệp không có cột đơn vị; chưa được coi là µmol/L chỉ từ độ lớn giá trị."
+        ],
+        [
+          "Na và K",
+          "Mỗi cột có 207/216",
+          "Cần profile đơn vị và thời điểm xét nghiệm."
+        ],
+        [
+          "EF, siêu âm, NYHA, SpO₂, mạch, triệu chứng",
+          "Không có cột tương ứng trực tiếp",
+          "Phải hỏi bổ sung hoặc trả kết quả một phần; không suy ra từ ICD hay tên phòng khám."
+        ],
+        [
+          "Thuoc",
+          "Chuỗi tên biệt dược, ngăn bởi dấu chấm phẩy; có cả vật tư",
+          "Không đủ hoạt chất, liều dùng, thời điểm ngưng/bắt đầu để kết luận an toàn thuốc."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "NgayKham là số serial Excel trong mẫu. Bộ nhập phải đọc cờ date1904 của workbook, đọc kiểu ô và chuyển theo hệ ngày của tệp; hiển thị ngày địa phương Asia/Ho_Chi_Minh. Ngày khám không thay thế thời điểm lấy mẫu, siêu âm hay liều thuốc cuối."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.4. Khoảng trống đã xác định"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bảng biến rộng hơn 23 luật. Dự báo tử vong, tái nhập viện, té ngã, sảng, xếp hạng nguyên nhân, HF cải thiện và nhiều chỉ định thăm dò chưa có công thức hoặc điều kiện quyết định đầy đủ trong S1. Những đầu ra này vẫn tồn tại trong hợp đồng dữ liệu nhưng trả trạng thái NOT_IMPLEMENTED, giá trị null và lý do; không sinh xác suất hay dùng văn bản mẫu làm kết quả."
+    },
+    {
+      "type": "paragraph",
+      "text": "S1 có HFmrEF, S2 lại thiếu lựa chọn này ở một số trường kiểu hình. Bản schema v1 đề xuất thêm HFmrEF, lưu nguyên danh mục gốc trong phụ lục và ghi rõ thay đổi phiên bản. HFimpEF trong S2 chưa có luật tương ứng ở S1 nên chưa suy luận."
+    },
+    {
+      "type": "paragraph",
+      "text": "S1 sử dụng các ngưỡng peptide bài niệu như một phần điều kiện kết luận. Đối chiếu S4 cho thấy đây còn là các ngưỡng dùng để loại trừ trong bối cảnh phù hợp; vượt ngưỡng không tự nó xác nhận bệnh. Đây là vấn đề ngữ nghĩa cần hội đồng lâm sàng quyết định trước khi bật luật chẩn đoán; không tự sửa ngưỡng hoặc công bố các luật này đã đúng chuẩn hiện hành."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "2. Mục tiêu nghiệp vụ và ranh giới hệ thống"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2.1. Bốn mô hình"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Mô hình",
+          "Nhiệm vụ",
+          "Sản phẩm có thể giải thích"
+        ],
+        [
+          "M1 Diagnosis",
+          "Hỗ trợ nhận định, Stage A–D, kiểu hình EF, bệnh cảnh, cảnh báo",
+          "Nhãn, dữ kiện đã dùng, luật khớp, điều kiện thiếu, tình trạng xác nhận."
+        ],
+        [
+          "M2 Lab/Test",
+          "Gợi ý xét nghiệm dựa trên nghi ngờ và bằng chứng hiện có",
+          "Danh sách gợi ý, mục đích, độ ưu tiên khi có quy tắc, lý do và kết quả đã có."
+        ],
+        [
+          "M3 Treatment",
+          "Gợi ý hướng điều trị theo phân nhóm và tình trạng hiện tại",
+          "Khuyến nghị dự thảo, điều kiện đủ/thiếu, thông tin cần kiểm tra an toàn."
+        ],
+        [
+          "M4 MedSafety",
+          "Rà soát thuốc hiện tại và phương án mới",
+          "Cảnh báo có mức độ, cặp thuốc/thuốc–bệnh liên quan, phạm vi đã kiểm tra và chưa kiểm tra."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Tên AI trong S1/S2 là nhãn nghiệp vụ. Cơ chế v1 là suy luận luật xác định, không huấn luyện mô hình học máy. Không có bước training hoặc suy ra tỷ lệ chính xác chỉ từ 216 dòng mẫu."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2.2. Trong phạm vi v1"
+    },
+    {
+      "type": "paragraph",
+      "text": "Nhập .xlsx theo profile; nhập tay một ca; xem trước và sửa ánh xạ; chuẩn hóa dữ liệu; kiểm tra chất lượng; tạo snapshot; chạy 4 nhóm luật độc lập về trạng thái; giải thích; xác nhận của bác sĩ; lịch sử phiên bản; báo cáo kết quả; quản trị và kiểm thử bộ luật."
+    },
+    {
+      "type": "paragraph",
+      "text": "Mỗi dòng nhập tương ứng một lượt khám dự kiến, không mặc định tương ứng một người bệnh. Cần lớp đối chiếu định danh riêng khi tích hợp bệnh viện. Kết quả một ca gắn với một phiên bản dữ liệu và bộ luật cụ thể."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2.3. Ngoài phạm vi hiện tại"
+    },
+    {
+      "type": "paragraph",
+      "text": "Chưa tích hợp HIS/LIS/PACS thực tế, chưa tự đặt xét nghiệm hoặc phát hành đơn thuốc, chưa tự ngừng thuốc, chưa diễn giải ảnh ECG/siêu âm, chưa xây cơ sở dữ liệu tương tác thuốc toàn diện, chưa triển khai dự báo nguy cơ. Các hạng mục này cần đặc tả và dữ liệu chuyên ngành riêng."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2.4. Tác nhân và quyền"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Tác nhân",
+          "Quyền nghiệp vụ",
+          "Giới hạn"
+        ],
+        [
+          "Điều dưỡng/người nhập",
+          "Import, nhập và sửa dữ liệu trong phạm vi được giao",
+          "Không phê duyệt luật hoặc xác nhận điều trị."
+        ],
+        [
+          "Bác sĩ",
+          "Rà soát ca, bổ sung dữ kiện, yêu cầu chạy, chấp thuận/từ chối khuyến nghị",
+          "Mọi quyết định gắn danh tính, thời điểm và lý do khi từ chối/bỏ qua."
+        ],
+        [
+          "Chuyên gia lâm sàng",
+          "Soạn, rà soát ngữ nghĩa và kiểm thử luật",
+          "Không tự duyệt thay người duyệt nếu tổ chức áp dụng kiểm soát hai người."
+        ],
+        [
+          "Quản trị hệ thống",
+          "Tài khoản, cấu hình kỹ thuật, sao lưu",
+          "Không mặc định có quyền đọc toàn bộ bệnh án hoặc phê duyệt nội dung y khoa."
+        ],
+        [
+          "Kiểm toán/nghiên cứu",
+          "Tra cứu có giới hạn, xuất dữ liệu đã giảm định danh",
+          "Theo phạm vi cơ sở và mục đích được cấp."
+        ]
+      ]
+    },
+    {
+      "type": "diagram",
+      "id": "01_context"
+    },
+    {
+      "type": "diagram",
+      "id": "02_usecase"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "3. Yêu cầu chức năng và tiêu chí chấp nhận"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Mã",
+          "Yêu cầu",
+          "Điều kiện nghiệm thu"
+        ],
+        [
+          "FR01",
+          "Import .xlsx, chọn sheet và hàng tiêu đề",
+          "Xem được tổng số dòng, profile, lỗi cấu trúc trước khi ghi ca."
+        ],
+        [
+          "FR02",
+          "Ánh xạ và chuẩn hóa",
+          "Mỗi giá trị có trường đích, kiểu, đơn vị, nguồn ô, trạng thái và transform version."
+        ],
+        [
+          "FR03",
+          "Nhập tay một lượt khám",
+          "Dùng cùng schema, validation và pipeline như import; lưu nháp được."
+        ],
+        [
+          "FR04",
+          "Kiểm tra chất lượng",
+          "Phân biệt rỗng, NULL, sai kiểu, mâu thuẫn, thiếu đơn vị và chưa đánh giá."
+        ],
+        [
+          "FR05",
+          "Rà soát trước suy luận",
+          "Xem dữ liệu gốc cạnh dữ liệu chuẩn; sửa tạo revision và có nhật ký."
+        ],
+        [
+          "FR06",
+          "Đóng băng dữ liệu",
+          "Snapshot bất biến, hash và version; sửa sau đó tạo snapshot mới."
+        ],
+        [
+          "FR07",
+          "Chạy bốn mô hình",
+          "Mỗi mô hình có trạng thái riêng; thiếu EF không chặn mọi kiểm tra thuốc độc lập."
+        ],
+        [
+          "FR08",
+          "Giải thích kết quả",
+          "Có rule_id, source_ref, dữ kiện, phép so sánh, kết quả từng điều kiện và trường thiếu."
+        ],
+        [
+          "FR09",
+          "Cảnh báo và rà soát an toàn",
+          "Cảnh báo xác định không bị ẩn vì một luật khác thiếu dữ liệu; không hiển thị “an toàn” chỉ vì không có luật khớp."
+        ],
+        [
+          "FR10",
+          "Bác sĩ xác nhận",
+          "Ghi quyết định theo từng khuyến nghị; chỉ quyết định hiện hành gắn snapshot hiện hành được tính là đã duyệt."
+        ],
+        [
+          "FR11",
+          "Xuất và lịch sử",
+          "Báo cáo có run_id, phiên bản, thời điểm, kết quả một phần, người duyệt; không ghi đè lịch sử."
+        ],
+        [
+          "FR12",
+          "Quản trị bộ luật",
+          "Draft → review → approved → active → retired; có kiểm thử, lịch sử và rollback."
+        ],
+        [
+          "FR13",
+          "Lô dữ liệu và phục hồi",
+          "Dòng lỗi không làm mất dòng hợp lệ; chạy lại không tạo bản ghi lặp ngoài ý muốn."
+        ],
+        [
+          "FR14",
+          "Bảo toàn phạm vi bảng biến",
+          "Cả 206 biến có trong registry, có direction, model và trạng thái hỗ trợ; đầu ra không nhận làm đầu vào tin cậy."
+        ],
+        [
+          "FR15",
+          "Kiểm soát truy cập",
+          "Mỗi API đọc/ghi/tra cứu ca đều kiểm tra quyền và cơ sở; tải báo cáo cũng phải kiểm tra."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Các yêu cầu này là thiết kế đề xuất, không mô tả hệ thống đang tồn tại. Cặp FR–use case–test được bàn giao trong ma trận truy vết."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "4. Quy trình nghiệp vụ và use case"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "4.1. Luồng nhập Excel"
+    },
+    {
+      "type": "paragraph",
+      "text": "Người nhập chọn tệp, profile và sheet. Hệ thống kiểm tra loại tệp, kích thước giải nén, số dòng/cột và tiêu đề; nhận dạng không đồng nghĩa tự phê duyệt profile. Tiếp theo, hệ thống đọc ô, lưu bản gốc trong vùng hạn chế, dựng các dòng tạm và hiển thị preview. Người nhập xác nhận ánh xạ; các trường mơ hồ như huyết áp hoặc đơn vị xét nghiệm phải có profile được duyệt hoặc giữ trạng thái chưa giải quyết."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sau chuẩn hóa, từng dòng được phân loại: hợp lệ; cần bổ sung; có lỗi chặn trường; lỗi cấu trúc dòng. Người dùng có thể sửa và xác nhận một phần lô. Hệ thống tạo ca/lượt khám theo khóa đã cấu hình, đóng băng snapshot và chạy các luật đủ điều kiện. Không cần điền hết 141 đầu vào mới chạy được một luật độc lập."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "4.2. Luồng nhập tay"
+    },
+    {
+      "type": "paragraph",
+      "text": "Người nhập chọn hoặc tạo lượt khám, điền các nhóm thông tin có nhãn đơn vị và thời điểm. Trường nhị phân có ba lựa chọn Có/Không/Chưa đánh giá. Danh sách thuốc gồm hoạt chất, dạng, hàm lượng, liều thực dùng, đường, tần suất, thời điểm bắt đầu/ngưng và trạng thái đơn dự kiến. Sau lưu nháp, validation và xác nhận dữ liệu, hệ thống đi qua cùng bộ chuẩn hóa và suy luận của import."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "4.3. Use case chi tiết"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "UC",
+          "Tiền điều kiện",
+          "Luồng chính",
+          "Nhánh lỗi / hậu điều kiện"
+        ],
+        [
+          "UC01 Nhập lô",
+          "Có quyền import; profile có version",
+          "Tải tệp → chọn sheet → preview → xác nhận mapping → chuẩn hóa → ghi các dòng đã chọn",
+          "Sai cấu trúc: dừng import. Lỗi dòng: giữ ở staging; xuất danh sách lỗi có quyền truy cập."
+        ],
+        [
+          "UC02 Nhập ca",
+          "Có quyền trên lượt khám",
+          "Nhập nhóm dữ liệu → lưu nháp → sửa lỗi → xác nhận",
+          "Lưu nháp chấp nhận thiếu; chưa suy ra Không từ trường trống."
+        ],
+        [
+          "UC03 Chạy hỗ trợ",
+          "Có snapshot và ruleset có trạng thái cho phép",
+          "Ghim phiên bản → tính dữ kiện dẫn xuất → M1/M2/M3/M4 → hợp nhất → lưu kết quả",
+          "Luật chờ phê duyệt trả DISABLED; dữ kiện thiếu trả UNKNOWN; lỗi kỹ thuật trả FAILED."
+        ],
+        [
+          "UC04 Rà soát thuốc",
+          "Có danh sách hiện tại hoặc đơn dự kiến",
+          "Chuẩn hóa thuốc → kiểm tra từng luật M4 → báo phạm vi kiểm tra",
+          "Biệt dược chưa nhận dạng hoặc thiếu thời gian: yêu cầu bổ sung; không kết luận an toàn."
+        ],
+        [
+          "UC05 Duyệt kết quả",
+          "Bác sĩ có quyền; kết quả chưa lỗi thời",
+          "Xem bằng chứng → đồng ý/từ chối/yêu cầu thêm → lưu chữ ký logic",
+          "Sửa dữ liệu hoặc đơn: quyết định cũ giữ lịch sử, tạo run mới cần duyệt lại."
+        ],
+        [
+          "UC06 Kích hoạt luật",
+          "Ruleset đã được rà soát",
+          "Kiểm tra schema + test → duyệt → active từ thời điểm hiệu lực",
+          "Test hoặc duyệt chưa đạt: giữ draft; active trước đó tiếp tục dùng."
+        ]
+      ]
+    },
+    {
+      "type": "diagram",
+      "id": "03_activity"
+    },
+    {
+      "type": "diagram",
+      "id": "04_dfd"
+    },
+    {
+      "type": "diagram",
+      "id": "05_sequence_import"
+    },
+    {
+      "type": "diagram",
+      "id": "06_sequence_manual"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "4.4. Đổi dữ liệu sau khi đã chạy"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ca có revision; snapshot và run là bất biến. Mọi chỉnh sửa làm kết quả cũ trở thành lỗi thời đối với dữ liệu hiện tại, kể cả chỉ đổi thời điểm ngưng ACE-I. UI giữ lịch sử, hiển thị “Cần chạy lại” và không tự chuyển xác nhận cũ sang khuyến nghị mới. Nếu có kết quả xét nghiệm đến sau, tạo observation mới với thời điểm thật và chạy snapshot mới."
+    },
+    {
+      "type": "diagram",
+      "id": "07_state_case"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "5. Kiến trúc tổng thể"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "5.1. Phương án v1"
+    },
+    {
+      "type": "paragraph",
+      "text": "[ĐỀ XUẤT] Một ứng dụng web, một backend chia module, PostgreSQL và kho tệp riêng có mã hóa. Worker cùng mã nguồn xử lý import/chạy lô; có thể bắt đầu với hàng đợi job trong PostgreSQL, dùng khóa nhận việc và lease timeout. Chưa cần tách bốn mô hình thành bốn microservice vì chúng chia sẻ dữ liệu, phiên bản và cùng vòng đời nghiệp vụ."
+    },
+    {
+      "type": "paragraph",
+      "text": "Các module backend: Auth & Access; Case/Encounter; Import/Staging; Normalization; Feature Registry; Rule Registry/Compiler; Orchestrator; Explanation; Review/Report; Audit. Rule engine chỉ nhận snapshot đã xác định và cấu hình bất biến. Không đọc trực tiếp bảng raw, không gọi dịch vụ ngoài trong khi đánh giá một luật và không dùng eval/exec cho biểu thức."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "5.2. Hợp đồng giữa các mô hình"
+    },
+    {
+      "type": "paragraph",
+      "text": "Một canonical snapshot là nguồn dữ kiện chung. Adapter M1, M2, M3, M4 chỉ dựng các view đúng tên biến của S2. M1 cung cấp kết quả dự thảo có provenance; kết luận bác sĩ đã xác nhận là nguồn riêng, không ghi đè nhãn máy. Khi hai nguồn mâu thuẫn, hiển thị mâu thuẫn và chặn khuyến nghị phụ thuộc cho đến khi bác sĩ giải quyết."
+    },
+    {
+      "type": "paragraph",
+      "text": "M2 có nhánh đánh giá từ triệu chứng/nghi ngờ ngay cả khi M1 chưa kết luận; tránh vòng lặp “thiếu xét nghiệm nên không chẩn đoán, không chẩn đoán nên không gợi ý xét nghiệm”. M3 tạo gợi ý dự thảo; M4 kiểm tra cả thuốc hiện tại và phương án dự thảo khi có đủ cấu trúc. Thay đơn cần một lần kiểm tra M4 mới. Việc chuyển gợi ý nhóm thuốc thành đơn cụ thể do bác sĩ thực hiện."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "5.3. Thứ tự suy luận"
+    },
+    {
+      "type": "numbered",
+      "text": "Đọc các phiên bản đã ghim và kiểm tra integrity của snapshot."
+    },
+    {
+      "type": "numbered",
+      "text": "Chuẩn hóa facts dẫn xuất và kiểm tra các dấu hiệu cần rà soát khẩn theo chính sách đã duyệt, độc lập với việc đã đủ chẩn đoán suy tim hay chưa."
+    },
+    {
+      "type": "numbered",
+      "text": "Chạy M1; xuất các kết luận dự thảo và trạng thái từng chiều Stage/EF/bệnh cảnh/cảnh báo."
+    },
+    {
+      "type": "numbered",
+      "text": "Chạy M2 từ facts và kết quả M1 sẵn có."
+    },
+    {
+      "type": "numbered",
+      "text": "Chạy M3 chỉ cho các nhánh đủ điều kiện; giữ dự thảo."
+    },
+    {
+      "type": "numbered",
+      "text": "Chạy M4 với thuốc hiện tại và các thay đổi thuốc có cấu trúc; hợp nhất cảnh báo, khóa phát hành đề xuất khi chính sách yêu cầu."
+    },
+    {
+      "type": "numbered",
+      "text": "Lưu run, giải thích, phạm vi hỗ trợ và danh sách bổ sung; chờ bác sĩ."
+    },
+    {
+      "type": "diagram",
+      "id": "08_architecture"
+    },
+    {
+      "type": "diagram",
+      "id": "09_models"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "6. Thiết kế dữ liệu và chuẩn hóa"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "6.1. Ba lớp dữ liệu"
+    },
+    {
+      "type": "paragraph",
+      "text": "Raw giữ tệp/ô/chuỗi gốc và hash, được truy cập hạn chế. Canonical giữ giá trị có kiểu, đơn vị, thời điểm, trạng thái chất lượng và nguồn gốc. Model View giữ alias của 206 biến gốc để tương thích S2; không sao chép thành bốn bộ hồ sơ độc lập."
+    },
+    {
+      "type": "paragraph",
+      "text": "141 dòng đầu vào trong S2 không có nghĩa 141 cột scalar trong một bảng. Ví dụ bnp_ntprobnp là cấu trúc gồm bnp và ntprobnp; creatinin_egfr tách creatinin và eGFR; huyết áp tách SBP/DBP/tư thế; danh_sach_thuoc là mảng. Registry kiểm soát alias và direction; biến đầu ra không được đưa ngược vào facts như bằng chứng khách quan."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "6.2. Metadata bắt buộc cho một dữ kiện"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Thuộc tính",
+          "Ý nghĩa"
+        ],
+        [
+          "key, value, data_type",
+          "Tên canonical, giá trị có kiểu hoặc null, kiểu được registry cho phép."
+        ],
+        [
+          "status",
+          "KNOWN, MISSING, NOT_ASSESSED, INVALID, AMBIGUOUS, CONFLICT, STALE. Giá trị không dùng được luôn có value=null trong view suy luận."
+        ],
+        [
+          "unit, observed_at",
+          "Đơn vị chuẩn và thời điểm đo; null có nghĩa chưa biết. Không giả định ngày khám là ngày xét nghiệm."
+        ],
+        [
+          "source_ref",
+          "Tệp/sheet/ô hoặc revision nhập tay, nguồn HIS, người sửa."
+        ],
+        [
+          "raw_value, raw_unit",
+          "Giá trị ban đầu trong vùng truy cập hạn chế."
+        ],
+        [
+          "transform_id, transform_version",
+          "Phép chuẩn hóa và phiên bản; ghi cả mapping profile."
+        ],
+        [
+          "clinical_context",
+          "Tư thế, thở oxy, ngoại trú/cấp cứu, loại xét nghiệm hoặc bối cảnh có liên quan."
+        ],
+        [
+          "verification",
+          "Người xác minh, thời điểm, quyết định và ghi chú."
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "6.3. Quy tắc xử lý chung"
+    },
+    {
+      "type": "paragraph",
+      "text": "Chuỗi rỗng, NULL và khoảng trắng được chuẩn hóa thành MISSING theo profile; số 0 và Không vẫn là giá trị thật khi hợp lệ. Không coi NULL là false. Sai kiểu giữ nguyên raw và đưa trạng thái INVALID, không ép kiểu âm thầm. Dấu phẩy thập phân chỉ đổi theo locale/profile; chuỗi mơ hồ như 1,234 cần yêu cầu xác nhận."
+    },
+    {
+      "type": "paragraph",
+      "text": "Một giá trị chỉ dùng cho phép so sánh lâm sàng khi đúng loại, đúng đơn vị và phù hợp ngữ cảnh/thời điểm của luật. Facts STALE không được coi như phép đo mới. Thời hạn xét nghiệm là cấu hình được chuyên gia phê duyệt theo từng luật và bối cảnh, không có số ngày mặc định chung trong thiết kế."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tuổi được kiểm tra trong miền 0–120 của S2. EF và SpO₂ trong 0–100 là kiểm tra biểu diễn; các ngưỡng lâm sàng và ngưỡng phát hiện ngoại lai khác phải có bảng cấu hình được phê duyệt. Giá trị đáng ngờ không bị tự sửa hoặc loại bỏ khỏi dữ liệu gốc."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "6.4. Ánh xạ toàn bộ 29 cột của Excel"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Cột",
+          "Đích canonical / alias S2",
+          "Quy tắc và giới hạn"
+        ],
+        [
+          "SoVaoVien",
+          "identifiers.source_record_id",
+          "Lưu string; vai trò mã bệnh nhân cần xác nhận; không làm đầu vào suy luận."
+        ],
+        [
+          "SoTiepNhan",
+          "identifiers.source_encounter_id",
+          "String; khóa lượt khám trong phạm vi cơ sở/profile khi đã xác nhận."
+        ],
+        [
+          "Tuoi",
+          "tuoi",
+          "Integer, miền S2; tuổi tại lần khám, không suy ra ngày sinh."
+        ],
+        [
+          "GioiTinh",
+          "gioi_tinh",
+          "Nam/Nữ theo S2; lạ hoặc rỗng thành chưa xác định, không tự đoán."
+        ],
+        [
+          "NgayKham",
+          "encounter_date",
+          "Đọc hệ ngày Excel 1900/1904; không tạo giờ đo giả."
+        ],
+        [
+          "Kham",
+          "source_department_text",
+          "Tên phòng khám; không trích thành triệu chứng chỉ vì chứa chữ Khám."
+        ],
+        [
+          "ChanDoanICD",
+          "source_diagnosis_text",
+          "Văn bản chẩn đoán nguồn, chưa phải kết luận M1."
+        ],
+        [
+          "ICDChinh",
+          "diagnoses[].code",
+          "ICD từ nguồn; lưu vị trí chính và provenance."
+        ],
+        [
+          "ICDPhu",
+          "diagnoses[].code",
+          "Tách theo delimiter đã duyệt, giữ vai trò phụ."
+        ],
+        [
+          "MaBenhKemTheo",
+          "diagnoses[].code",
+          "Tách dấu +; chuẩn hóa và chống trùng mã, không tạo cờ âm tính cho mã không xuất hiện."
+        ],
+        [
+          "Thuoc",
+          "medications.raw_items → danh_sach_thuoc",
+          "Tách ; giữ tên thô; cần danh mục biệt dược được dược sĩ duyệt và xác minh mục không nhận dạng."
+        ],
+        [
+          "HuyetApCao",
+          "bp.unresolved.high_named",
+          "Chưa gán SBP/DBP khi chưa duyệt profile; không xác định tư thế."
+        ],
+        [
+          "HuyetApThap",
+          "bp.unresolved.low_named",
+          "Như trên; sau xác nhận mới gán bp.systolic/diastolic; không tự coi là HA nằm/ngồi."
+        ],
+        [
+          "NhipTho",
+          "nhip_tho",
+          "Số lần/phút khi đơn vị trong profile được xác nhận."
+        ],
+        [
+          "ChieuCao",
+          "chieu_cao",
+          "cm nếu profile xác nhận; không tự sửa số theo độ lớn."
+        ],
+        [
+          "CanNang",
+          "can_nang",
+          "kg nếu profile xác nhận."
+        ],
+        [
+          "NTProBNp",
+          "labs.ntprobnp → bnp_ntprobnp.ntprobnp",
+          "Không điền nhánh bnp; thiếu đơn vị/thời điểm phải đánh dấu."
+        ],
+        [
+          "HbA1c",
+          "labs.hba1c",
+          "Trường mở rộng; phần trăm hay mmol/mol phải xác nhận, không dùng thay cờ ĐTĐ."
+        ],
+        [
+          "HDl",
+          "labs.hdl",
+          "Mở rộng; chưa có luật S1 sử dụng trực tiếp."
+        ],
+        [
+          "LDL",
+          "labs.ldl",
+          "Mở rộng; đơn vị do profile xác nhận."
+        ],
+        [
+          "Cholesterol",
+          "labs.total_cholesterol",
+          "Mở rộng; giữ nguyên loại xét nghiệm."
+        ],
+        [
+          "Triglycerid",
+          "labs.triglycerides",
+          "Mở rộng; không tự suy luận bệnh đồng mắc."
+        ],
+        [
+          "CreatininMau",
+          "labs.creatinine → creatinin_egfr.creatinin",
+          "Không trộn với creatinin niệu; đơn vị chưa có trong tệp."
+        ],
+        [
+          "CreatininNieu",
+          "labs.urine_creatinine",
+          "Mở rộng; cần đơn vị và cùng mẫu trước khi tính UACR."
+        ],
+        [
+          "AlbuminNieu",
+          "labs.urine_albumin",
+          "Mở rộng; không tính tỷ số khi không rõ mẫu và đơn vị."
+        ],
+        [
+          "Na",
+          "labs.sodium → dien_giai.na",
+          "Xác nhận đơn vị/profile, thời điểm; dùng chung M3/M4."
+        ],
+        [
+          "K",
+          "labs.potassium → dien_giai.k",
+          "Xác nhận đơn vị/profile; không chọn ngưỡng theo chuỗi đơn vị."
+        ],
+        [
+          "Cl",
+          "labs.chloride → dien_giai.cl",
+          "Lưu phép đo, S1 chưa có luật riêng."
+        ],
+        [
+          "TongLuotKham",
+          "source_encounter_count",
+          "Chỉ metadata; không gán so_lan_cap_cuu_nhap_vien."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Danh mục CSV bàn giao chứa tọa độ tiêu đề, biến đích, phép chuyển, điều kiện và trạng thái phê duyệt. Với S3, không cột nào bổ sung tự động được EF, NYHA, thời điểm ACE-I cuối, thời điểm bắt đầu ARNI hoặc trạng thái đã thở oxy."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "6.5. Dữ kiện dẫn xuất và alias dùng chung"
+    },
+    {
+      "type": "paragraph",
+      "text": "BMI = cân nặng kg / (chiều cao cm / 100)² khi cả hai hợp lệ và phù hợp cùng thời điểm. Nếu BMI nhập tay khác BMI tính, giữ hai giá trị với nguồn và yêu cầu giải quyết; không ghi đè âm thầm. Không tự bật beo_phi khi chưa có quy tắc ngưỡng và đối tượng áp dụng được duyệt."
+    },
+    {
+      "type": "paragraph",
+      "text": "ICD nguồn có thể tạo “bằng chứng mã hóa về bệnh sử” theo bảng mã được duyệt, nhưng không chứng minh triệu chứng, EF, giai đoạn hoặc ổn định hiện tại. Cờ bệnh không có trong ICD phải là UNKNOWN nếu chưa khai thác, không phải false. Mã I50 không tự sinh Stage C hoặc HFrEF."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Canonical",
+          "Alias/view của S2"
+        ],
+        [
+          "labs.creatinine, labs.egfr",
+          "creatinin_egfr; creatinin_egfr_treatment; creatinin_egfr_medsafety"
+        ],
+        [
+          "labs.potassium, labs.sodium",
+          "dien_giai; kali_natri_gan; kali_natri_dien_giai_medsafety"
+        ],
+        [
+          "medications.current",
+          "danh_sach_thuoc; thuoc_dang_su_dung_lab; thuoc_lieu_tuan_thu; phần thuốc hiện tại của don_thuoc_moi"
+        ],
+        [
+          "bp theo tư thế",
+          "ha_t_the_nam_ngoi; ha_t_the_dung; ha_treatment; ha_nam_ngoi_dung"
+        ],
+        [
+          "diagnosis.stage có provenance",
+          "giai_doan_suy_tim_ai; stage_suy_tim"
+        ],
+        [
+          "diagnosis.ef_phenotype",
+          "kieu_hinh_nghi_ngo_ai; ef_treatment; không thay ef_hien_tai là phép đo"
+        ],
+        [
+          "assessments.frailty",
+          "frailty; frailty_hop_tac_xet_nghiem; frailty_treatment; frailty_medsafety"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "eGFR không có trực tiếp trong S3. V1 cho nhập kết quả đã xác minh; chỉ tính khi đã chọn công thức, phiên bản, đối tượng áp dụng và đơn vị với chuyên gia. Không suy ra chẩn đoán CKD từ một creatinin đơn lẻ. Số thuốc chỉ đếm theo chính sách đã duyệt về thuốc đang dùng, trùng biệt dược, thuốc phối hợp và OTC; số mục chuỗi tách ra chỉ là số mục thô."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "6.6. Trường bổ sung để chạy đủ luật"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Nhóm",
+          "Các trường cần bổ sung ngoài dạng scalar đơn giản của S3"
+        ],
+        [
+          "Chẩn đoán",
+          "Triệu chứng hiện tại và tiền sử, đã khảo sát âm tính hay chưa; tổn thương cấu trúc/chức năng; bằng chứng tâm trương; EF có thời điểm; chẩn đoán bác sĩ xác nhận."
+        ],
+        [
+          "Bệnh cảnh",
+          "Ngoại trú/cấp cứu, diễn tiến nhanh, cần hỗ trợ khẩn; NYHA IV, dai dẳng dù điều trị tối ưu; nhịp tim, SpO₂, thở oxy và co kéo hô hấp."
+        ],
+        [
+          "Cận lâm sàng",
+          "Đau ngực kiểu mạch vành, tiền sử NMCT, Q bệnh lý; nguy cơ mạch vành, đau ngực dù tối ưu; LVH không do THA; định nghĩa lớn tuổi."
+        ],
+        [
+          "Điều trị",
+          "Ổn định, chống chỉ định theo từng thuốc, sung huyết, lợi tiểu trước đó, liều thực dùng, liều IV, thời điểm tiêm, natri niệu 2 giờ, lượng niệu 6 giờ, liều tối đa được duyệt."
+        ],
+        [
+          "An toàn thuốc",
+          "Hoạt chất và nhóm, thuốc hiện tại/đơn dự kiến, thời điểm ngưng ACE-I và bắt đầu ARNI, dị ứng, huyết áp theo tư thế, frailty/nhận thức đã đánh giá."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Không thêm các trường này vào S2 như thể đã có sẵn. Registry mở rộng đánh dấu namespace ext.*, nguồn gốc đề xuất và danh sách alias liên quan. Hợp đồng API giữ nguyên tên biến gốc và có phần extensions để không phá tương thích."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "7. Mô hình dữ liệu lưu trữ"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "7.1. Các thực thể chính"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Thực thể",
+          "Khóa và dữ liệu chính"
+        ],
+        [
+          "Patient",
+          "patient_id UUID; facility_id; định danh nguồn qua bảng PatientIdentifier, không dùng mã nguồn làm khóa toàn cục."
+        ],
+        [
+          "Encounter",
+          "encounter_id; patient_id có thể chưa đối chiếu; source_encounter_id; ngày khám; revision; trạng thái."
+        ],
+        [
+          "ImportBatch / ImportRow",
+          "batch_id; hash; profile_version; sheet; row_no; trạng thái; lỗi; liên kết encounter."
+        ],
+        [
+          "Observation",
+          "observation_id; encounter_id; key; typed value; unit; observed_at; status; source_ref; revision."
+        ],
+        [
+          "MedicationStatement",
+          "medication_id; current/planned; tên thô; hoạt chất; liều; đường; tần suất; thời gian; mapping_status."
+        ],
+        [
+          "FeatureSnapshot",
+          "snapshot_id; encounter_id; revision; canonical_json; hash; schema/transform/profile versions."
+        ],
+        [
+          "RuleSet / RuleVersion",
+          "ruleset_id; version; rule_id; DSL; source_ref; reviewer; effective_at; status; checksum."
+        ],
+        [
+          "InferenceRun",
+          "run_id; snapshot_id; ruleset_version; engine_version; status; idempotency_key; timestamps."
+        ],
+        [
+          "ModelResult / RuleEvaluation",
+          "result_id; model_id; dimension; output_key; value; status; rule traces và missing_fields."
+        ],
+        [
+          "Recommendation / Alert",
+          "recommendation_id; run_id; nội dung; mức độ; related_facts; review_state; superseded_by."
+        ],
+        [
+          "ClinicalDecision",
+          "decision_id; recommendation_id; bác sĩ; accept/reject/defer; lý do; thời điểm; revision tham chiếu."
+        ],
+        [
+          "AuditEvent",
+          "actor; action; entity; timestamp UTC; correlation_id; diff tham chiếu; không sao chép toàn bộ bệnh án vào log."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Quan hệ Patient–Encounter 1:N sau khi đã đối chiếu; Encounter–Observation/Medication/Snapshot 1:N; Snapshot–Run 1:N; Run–ModelResult/RuleEvaluation/Recommendation 1:N; Recommendation–ClinicalDecision 1:N; RuleSet–RuleVersion 1:N. Mỗi run tham chiếu đúng một bundle phiên bản bất biến, không lấy “latest” cho từng luật trong khi chạy."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "7.2. Ràng buộc và chỉ mục"
+    },
+    {
+      "type": "paragraph",
+      "text": "Unique (facility_id, source_system, source_encounter_id) chỉ kích hoạt khi ngữ nghĩa mã được xác nhận; nếu chưa rõ thì để staging chờ đối chiếu. Unique (batch_id, sheet, row_no); unique (tenant/facility, operation, idempotency_key); unique (ruleset_id, version, rule_id). Index observation theo (encounter_id,key,observed_at); run theo (encounter_id,created_at); audit theo entity và timestamp."
+    },
+    {
+      "type": "paragraph",
+      "text": "Không xóa cascade lịch sử suy luận khi sửa hoặc hợp nhất bệnh nhân. Phải có quy trình correction/merge có truy vết. Hash hỗ trợ phát hiện sửa đổi, không thay thế phân quyền hoặc bằng chứng xác thực."
+    },
+    {
+      "type": "diagram",
+      "id": "10_erd"
+    },
+    {
+      "type": "diagram",
+      "id": "11_class"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "8. Đặc tả bộ luật và cơ chế suy luận"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "8.1. DSL và trạng thái"
+    },
+    {
+      "type": "paragraph",
+      "text": "Mỗi luật có rule_id, model_id, source_ref, description, input_dependencies, condition AST, outputs, severity, priority, missing_policy, parameter_set, status, effective_at và test_refs. Toán tử chỉ gồm all/any/not/eq/lt/lte/gt/gte/in/exists theo kiểu đã khai báo. exists chỉ kiểm tra tồn tại dữ liệu, không biến giá trị thiếu thành âm tính lâm sàng."
+    },
+    {
+      "type": "paragraph",
+      "text": "Schema DSL bàn giao tại contracts/rule.schema.json dùng các toán tử logic và so sánh ở trên, ngoại trừ exists được giữ ở mức thiết kế kiểm tra chất lượng và chưa cho phép trong AST lâm sàng v1. Ví dụ disabled của luật 1.5 nằm tại examples/luat_1_5_dsl.json; tham số tách riêng và còn chờ duyệt. JSON Schema kiểm tra hình dạng AST; compiler phải kiểm tra dependency, kiểu, đơn vị, tham số và DAG bằng registry trước khi cho chạy."
+    },
+    {
+      "type": "paragraph",
+      "text": "Điều kiện trả TRUE, FALSE hoặc UNKNOWN. all: có FALSE thì FALSE; nếu không có FALSE nhưng có UNKNOWN thì UNKNOWN; còn lại TRUE. any: có TRUE thì TRUE; nếu không có TRUE nhưng có UNKNOWN thì UNKNOWN; còn lại FALSE. not UNKNOWN vẫn UNKNOWN. INVALID/AMBIGUOUS/CONFLICT/STALE đưa về UNKNOWN khi luật cần dùng dữ kiện đó."
+    },
+    {
+      "type": "paragraph",
+      "text": "Mỗi RuleEvaluation có TRUE/FALSE/UNKNOWN/DISABLED/ERROR. UNKNOWN ghi chính xác điều kiện và trường còn thiếu; FALSE là đã có bằng chứng không khớp. DISABLED là luật chưa được kích hoạt, không được đánh đồng với không mắc bệnh. ModelResult có COMPLETED/PARTIAL/INSUFFICIENT_DATA/NOT_IMPLEMENTED/FAILED; kết luận “không có cảnh báo” chỉ nói về phạm vi luật đã thực sự đánh giá."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "8.2. Ký hiệu cho bảng quyết định"
+    },
+    {
+      "type": "paragraph",
+      "text": "S = có triệu chứng/dấu hiệu suy tim hiện tại hoặc tiền sử đã xác minh; O = bất thường cấu trúc/chức năng khách quan; R = ít nhất một yếu tố nguy cơ trong luật 1.1; Pout = BNP ≥35 hoặc NT-proBNP ≥125 pg/mL, đúng bối cảnh ngoại trú; Pacute = BNP ≥100 hoặc NT-proBNP ≥300 pg/mL theo S1. Các ngưỡng này là bản ghi nguồn, chưa mặc định được bật trên production."
+    },
+    {
+      "type": "paragraph",
+      "text": "“Không có triệu chứng” yêu cầu khai thác đủ nhóm điều kiện do chuyên gia xác định; một trường false và các trường khác trống chưa đủ cho NOT S. Phải tách tiền sử với hiện tại để không đưa bệnh nhân từng có triệu chứng về Stage A/B."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "8.3. Danh mục Model 1 — 9 luật"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Luật / nguồn",
+          "Điều kiện logic cần biểu diễn",
+          "Đầu ra và điểm cần chốt"
+        ],
+        [
+          "1.1 / S1 §1",
+          "NOT S AND NOT O AND R",
+          "Stage A; NOT S/NOT O phải là âm tính đã xác minh."
+        ],
+        [
+          "1.2 / S1 §1",
+          "NOT S AND (O OR Pout)",
+          "Stage B; dấu ngoặc là cách diễn giải đề xuất cần duyệt, không dùng thứ tự toán tử ngầm."
+        ],
+        [
+          "1.3 / S1 §1",
+          "S AND (O OR Pout)",
+          "Stage C dự thảo; cần phê duyệt vai trò peptide và mức xác nhận chẩn đoán."
+        ],
+        [
+          "1.4 / S1 §1",
+          "Đủ điều kiện C AND NYHA=IV AND dai dẳng dù điều trị tối ưu",
+          "Stage D; không chỉ dựa riêng NYHA IV."
+        ],
+        [
+          "1.5 / S1 §2",
+          "HF đã xác nhận AND EF ≤40%",
+          "HFrEF."
+        ],
+        [
+          "1.6 / S1 §2",
+          "HF đã xác nhận AND 41% ≤ EF ≤49%",
+          "HFmrEF; S1 để hở EF liên tục 40–41 và 49–50, cần duyệt chính sách biểu diễn."
+        ],
+        [
+          "1.7 / S1 §2",
+          "Triệu chứng HF AND EF ≥50% AND bằng chứng tâm trương/tăng áp lực đổ đầy",
+          "HFpEF; EF cao đơn độc không đủ."
+        ],
+        [
+          "1.8 / S1 §3",
+          "Diễn tiến nhanh cần hỗ trợ khẩn/nhập viện AND Pacute",
+          "Nhãn suy tim cấp dự thảo; cần chốt ngữ nghĩa ngưỡng với chuyên gia."
+        ],
+        [
+          "1.9 / S1 §3",
+          "HF cấp AND (SBP<90 OR RR>25 OR HR<40 OR HR>130 OR (SpO₂<90 AND đang oxy) OR co kéo hô hấp)",
+          "Cảnh báo nghiêm trọng. Thiếu dữ kiện HF cấp không được hiển thị an toàn về sinh tồn."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Stage D bao hàm điều kiện C nên nhóm loại trừ stage dùng ưu tiên D > C > B > A chỉ sau khi kiểm tra mâu thuẫn dữ liệu. Bằng chứng mâu thuẫn không được giải quyết chỉ bằng cách chọn ưu tiên cao nhất. Không có luật khớp không đồng nghĩa “không suy tim”."
+    },
+    {
+      "type": "paragraph",
+      "text": "EF lưu số thực, không làm tròn âm thầm để lấp khoảng hở của S1. Khi EF=40,5 hoặc 49,5 và chưa có chính sách được duyệt, trả AMBIGUOUS về phân nhóm. Có thể đề xuất phân khoảng liên tục nhưng phải là một sửa đổi ngữ nghĩa có phiên bản và kiểm thử riêng."
+    },
+    {
+      "type": "diagram",
+      "id": "12_diagnosis"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "8.4. Danh mục Model 2 — 4 luật"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Luật / nguồn",
+          "Điều kiện",
+          "Đầu ra và kiểm soát"
+        ],
+        [
+          "2.1 / S1 Model 2 §1",
+          "Tiền sử/yếu tố nguy cơ/triệu chứng làm nghi ngờ HF",
+          "ECG, BNP hoặc NT-proBNP, siêu âm tim, X-quang. Chỉ gợi ý; không tạo lệnh thực hiện."
+        ],
+        [
+          "2.2 / S1 Model 2 §1",
+          "Nghi ngờ OR đã xác nhận HF",
+          "CBC, urê/creatinin/eGFR, Na/K, gan, đường/HbA1c, TSH, ferritin/TSAT."
+        ],
+        [
+          "2.3 / S1 Model 2 §2",
+          "HFrEF AND (đau ngực mạch vành OR tiền sử NMCT OR Q bệnh lý)",
+          "Nhánh MSCT khi nguy cơ thấp–trung bình; nhánh chụp vành khi đau ngực dù tối ưu. Thiếu điều kiện nhánh chỉ trả cần đánh giá thêm."
+        ],
+        [
+          "2.4 / S1 Model 2 §2",
+          "Lớn tuổi AND HFpEF có triệu chứng AND LVH không giải thích do THA",
+          "MRI tim/LGE hoặc xạ hình theo S1; định nghĩa lớn tuổi và lựa chọn phương pháp cần chốt."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Khử trùng các gợi ý cùng loại bằng test_code và clinical_question, giữ danh sách luật hỗ trợ. Có kết quả rồi không có nghĩa luôn bỏ xét nghiệm; kiểm tra hiệu lực theo thời điểm và mục đích. Nếu chưa có quy tắc thời hạn/độ ưu tiên, xuất “cần bác sĩ xác định”, không tự gán “trong 24 giờ”. UACR và các gợi ý khác chỉ xuất kết quả khi có luật bổ sung được duyệt."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "8.5. Danh mục Model 3 — 6 luật"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Luật / nguồn",
+          "Điều kiện",
+          "Nội dung gốc cần mã hóa và giới hạn"
+        ],
+        [
+          "3.1 / S1 Model 3 §1",
+          "Mạn + Stage C + HFrEF + ổn định + không chống chỉ định nghiêm trọng",
+          "Gợi ý bốn nhóm RAAS, chẹn beta, MRA, SGLT2i. Nhánh ARNI/ACE-I/ARB và danh mục thuốc phải được chuyên gia duyệt; không coi ba nhóm RAAS là dùng đồng thời."
+        ],
+        [
+          "3.2 / S1 Model 3 §1",
+          "HFrEF AND sung huyết/ứ dịch",
+          "Đề xuất lợi tiểu quai đường uống theo S1; chưa có bảng liều theo cân nặng để tự tính."
+        ],
+        [
+          "3.3 / S1 Model 3 §2",
+          "HFmrEF",
+          "Gợi ý SGLT2i; lợi tiểu nếu ứ dịch; nhóm khác tùy bệnh đồng mắc. Không biến “cân nhắc” thành chỉ định tự động."
+        ],
+        [
+          "3.4 / S1 Model 3 §2",
+          "HFpEF",
+          "Kiểm soát bệnh đồng mắc, lợi tiểu theo sung huyết và SGLT2i theo S1; kiểm tra chống chỉ định riêng."
+        ],
+        [
+          "3.5 / S1 Model 3 §3",
+          "HF cấp AND sung huyết",
+          "S1 nêu furosemide IV: 20–40 mg khi chưa dùng; bằng hoặc gấp 2 liều uống khi đã dùng. Đây là khoảng/nhánh chưa xác định đơn trị; không tự chọn liều hoặc quy đổi lợi tiểu khác."
+        ],
+        [
+          "3.6 / S1 Model 3 §3",
+          "Sau lợi tiểu IV, đánh giá đáp ứng theo mốc 2/6 giờ",
+          "S1 nêu Na niệu <50–70, niệu 6 giờ <600 hoặc tốc độ <100–150; còn mơ hồ ngưỡng/AND–OR/liều tối đa. Giữ disabled cho tính liều tự động đến khi chốt."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "S1 không quy định đầy đủ ổn định, chống chỉ định theo nhóm, tương đương liều, liều tối đa, thời điểm đánh giá và đối tượng loại trừ. Bộ thiết kế giữ rõ các tham số còn trống; không tự lấy một đầu khoảng làm chuẩn. Cảnh báo nguy kịch có thể chặn hiển thị các khuyến nghị mạn không phù hợp theo chính sách đã duyệt, nhưng vẫn giữ trace đã đánh giá."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "8.6. Danh mục Model 4 — 4 luật"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Luật / nguồn",
+          "Điều kiện",
+          "Đầu ra và điểm cần chốt"
+        ],
+        [
+          "4.1 / S1 Model 4 §1",
+          "Có ARNI dự kiến/hiện tại AND ACE-I đang dùng hoặc mới ngưng",
+          "Cảnh báo dùng đồng thời và kiểm tra khoảng cách ít nhất 36 giờ theo S1. Thiếu giờ ngưng/bắt đầu → không xác minh được khoảng cách, không kết luận an toàn."
+        ],
+        [
+          "4.2 / S1 Model 4 §1",
+          "Có ACE-I/ARB/ARNI/MRA AND bất thường K/thận",
+          "S1 nêu K>5,0 mmol/L hoặc >5,5 mEq/L; creatinin>221 µmol/L hoặc eGFR<30. Cần chốt nhóm thuốc, ngưỡng, mức độ, AND–OR và ngữ cảnh; không dùng đơn vị để chọn ngưỡng khác nhau."
+        ],
+        [
+          "4.3 / S1 Model 4 §2",
+          "Tiền sử/hiện tại HF theo phạm vi được duyệt AND thuốc mới thuộc nhóm nêu ở nguồn",
+          "Cảnh báo NSAID, corticoid, TZD, chống loạn nhịp I. S1 ghi A–D dù Stage A chỉ là nguy cơ; cần chốt phạm vi và ngoại lệ theo thuốc/bệnh cảnh."
+        ],
+        [
+          "4.4 / S1 Model 4 §3",
+          "Số thuốc≥5 AND (frailty hoặc suy giảm nhận thức theo định nghĩa duyệt) AND giảm SBP tư thế≥20 mmHg",
+          "Đề xuất đơn giản hóa, rà soát giảm/ngừng, hỗ trợ người chăm sóc. Chốt AND–OR, cách đếm thuốc, thời điểm/tư thế đo."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "M4 không đủ để tuyên bố phát hiện mọi tương tác, sai liều, kéo dài QT, độc tính gan hay chống chỉ định thai kỳ. Các output vượt phạm vi có status NOT_IMPLEMENTED hoặc PARTIAL theo ma trận, luôn kèm coverage. Với K, hai đơn vị trong S1 không tạo ra hai mức sinh học riêng; đây là mâu thuẫn tham số cần giải quyết."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "8.7. Giải quyết xung đột và tái lập"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ưu tiên hiển thị: cảnh báo khẩn → chống chỉ định/thuốc nghiêm trọng → dữ liệu mâu thuẫn/thiếu thiết yếu → chẩn đoán → xét nghiệm → điều trị → theo dõi. Ưu tiên hiển thị không thay thế logic y khoa và không làm mất cảnh báo thấp hơn. Khử trùng alert theo rule_version + đối tượng thuốc/dữ kiện + snapshot; cùng một lý do có nhiều nguồn thì gộp provenance."
+    },
+    {
+      "type": "paragraph",
+      "text": "Đánh giá trên DAG theo tầng; không cho điều trị mới sinh lại chẩn đoán trong cùng run. Quan hệ dẫn xuất phải không có vòng lặp. Cùng snapshot, schema, transforms, engine, ruleset và parameter set phải tạo cùng output chuẩn hóa; loại timestamp/run_id khỏi phép so sánh quyết định."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "8.8. Vòng đời quản trị luật"
+    },
+    {
+      "type": "diagram",
+      "id": "13_rule_lifecycle"
+    },
+    {
+      "type": "paragraph",
+      "text": "Một bản sửa không thay đổi luật active tại chỗ. Tạo phiên bản mới, ghi lý do, nguồn và các nhánh ảnh hưởng; chạy regression trước/sau; chuyên gia duyệt; triển khai theo thời điểm hiệu lực; lưu phiên bản cũ để tái hiện. Rollback tạo sự kiện kích hoạt lại bundle cũ cho run mới; không sửa kết quả lịch sử. Gói rules_catalog.json bàn giao là danh mục đặc tả, execution_enabled=false, chưa phải file có quyền chạy trên production."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "9. Thiết kế API và hợp đồng kết quả"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "9.1. Các API v1"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Method / path",
+          "Mục đích",
+          "Phản hồi chính"
+        ],
+        [
+          "POST /v1/imports",
+          "Tạo job nhập multipart .xlsx, profile version",
+          "202: batch_id, status, status_url."
+        ],
+        [
+          "GET /v1/imports/{id}",
+          "Tiến độ, thống kê, dòng lỗi theo phân trang",
+          "200; không trả toàn bộ raw trong response mặc định."
+        ],
+        [
+          "POST /v1/imports/{id}/commit",
+          "Xác nhận mapping version và các dòng được chọn",
+          "202; Idempotency-Key; trả job/encounter links."
+        ],
+        [
+          "POST /v1/encounters",
+          "Tạo ca nhập tay với facts thô",
+          "201; encounter_id, revision, validation."
+        ],
+        [
+          "GET /v1/encounters; GET /v1/encounters/{id}",
+          "Danh sách phân trang và chi tiết ca trong phạm vi quyền",
+          "200; dữ kiện, revision, run hiện hành; kiểm tra quyền theo cơ sở."
+        ],
+        [
+          "PATCH /v1/encounters/{id}",
+          "Sửa có kiểm soát phiên bản",
+          "If-Match revision; 200 hoặc 409 nếu đã có sửa khác."
+        ],
+        [
+          "POST /v1/encounters/{id}/snapshots",
+          "Chuẩn hóa và đóng băng revision hiện tại",
+          "201; snapshot_id, hash, validation."
+        ],
+        [
+          "POST /v1/runs",
+          "Chạy snapshot với ruleset_version cố định",
+          "202; run_id; Idempotency-Key."
+        ],
+        [
+          "GET /v1/runs/{id}",
+          "Kết quả từng mô hình và giải thích",
+          "200; status, model_results, alerts, coverage, missing_fields."
+        ],
+        [
+          "POST /v1/recommendations/{id}/decisions",
+          "Ghi quyết định bác sĩ",
+          "201; actor lấy từ phiên đăng nhập, không tin actor_id trong body."
+        ],
+        [
+          "POST /v1/runs/{id}/reports; GET /v1/reports/{id}/download",
+          "Tạo báo cáo rồi tải qua API có phân quyền",
+          "202 job tạo báo cáo; 200 tải tệp; kiểm tra quyền tại lúc tải."
+        ],
+        [
+          "GET /v1/registry",
+          "Schema, 206 biến và trạng thái hỗ trợ",
+          "200; version, input/output definitions, extensions."
+        ],
+        [
+          "POST /v1/rulesets; GET /v1/rulesets/{id}",
+          "Tạo phiên bản dự thảo và xem nội dung/lịch sử",
+          "201/200; không cập nhật bản active tại chỗ."
+        ],
+        [
+          "POST /v1/rulesets/{id}/submit; POST /v1/rulesets/{id}/approvals",
+          "Gửi rà soát và lưu phê duyệt chuyên gia",
+          "200/201; quyền tách riêng, người duyệt lấy từ session."
+        ],
+        [
+          "POST /v1/rulesets/{id}/activate",
+          "Kích hoạt bundle đã được duyệt",
+          "200; đòi quyền riêng, test evidence và phê duyệt."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "401 chưa xác thực; 403 sai quyền; 404 tài nguyên không tồn tại/không được tiết lộ; 409 xung đột revision/idempotency; 413 vượt giới hạn; 415 sai định dạng; 422 sai schema; 500 lỗi nội bộ có correlation_id. Không đưa raw bệnh án, stack trace hoặc đường dẫn lưu trữ vào lỗi trả khách."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "9.2. Ví dụ cấu trúc phản hồi"
+    },
+    {
+      "type": "code",
+      "text": "{\n  \"run_id\": \"RUN-SYNTHETIC-001\",\n  \"snapshot_id\": \"SNAP-SYNTHETIC-001\",\n  \"status\": \"PARTIAL\",\n  \"versions\": {\n    \"schema\": \"1.0-proposed\",\n    \"ruleset\": \"draft-1\",\n    \"engine\": \"design-only\"\n  },\n  \"model_results\": [\n    {\n      \"model_id\": 1,\n      \"status\": \"INSUFFICIENT_DATA\",\n      \"outputs\": [\n        {\n          \"key\": \"kieu_hinh_ef\",\n          \"value\": null,\n          \"status\": \"INSUFFICIENT_DATA\",\n          \"missing_fields\": [\n            \"sieu_am_tim_ef\",\n            \"ext.hf_confirmed\"\n          ]\n        },\n        {\n          \"key\": \"du_bao_tu_vong\",\n          \"value\": null,\n          \"status\": \"NOT_IMPLEMENTED\",\n          \"reason\": \"Không có công thức trong 23 luật S1\"\n        }\n      ]\n    }\n  ],\n  \"rule_evaluations\": [\n    {\n      \"rule_id\": \"1.5\",\n      \"result\": \"DISABLED\",\n      \"reason\": \"Chưa phê duyệt lâm sàng\",\n      \"source_ref\": \"S1 Luật 1.5\"\n    }\n  ],\n  \"alerts\": [],\n  \"coverage\": {\n    \"note\": \"Danh sách alerts rỗng không xác nhận an toàn; đây là ví dụ thiết kế.\"\n  },\n  \"missing_fields\": [\n    \"sieu_am_tim_ef\"\n  ],\n  \"review_state\": \"PENDING\"\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "Một output không được triển khai phải có value=null, status=NOT_IMPLEMENTED và lý do. Không đánh giá được dùng INSUFFICIENT_DATA, không dùng một danh sách rỗng thiếu giải thích. “xac_suat_suy_tim” của S2 là nhãn phân loại, không tự chuyển sang xác suất 0–1. Bác sĩ xác nhận là đối tượng ClinicalDecision riêng; xac_nhan_bac_si trong view là bản chiếu của đối tượng này."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "9.3. Bảo đảm giao dịch"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tạo snapshot trong giao dịch kiểm tra revision rồi ghi immutable JSON/hash. Tạo run và job cùng giao dịch; worker nhận lease, ghi kết quả theo run_id và chỉ commit một lần. Retry timeout đọc run theo idempotency trước; cùng key khác payload trả 409. Job lỗi giữ lỗi kỹ thuật và không giả lập kết quả rỗng. Profile được đổi sau preview thì commit phải yêu cầu preview lại."
+    },
+    {
+      "type": "paragraph",
+      "text": "Trong nhập lô, mỗi dòng có transaction riêng hoặc savepoint để không mất các dòng hợp lệ. Chống lặp dựa trên identity đã xác minh và source row fingerprint; hash tệp chỉ nhận diện cùng bytes, không đủ phát hiện cùng ca trong hai tệp khác nhau."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "10. Thiết kế giao diện và báo cáo"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "10.1. Các màn hình"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Màn hình",
+          "Nội dung và thao tác chính"
+        ],
+        [
+          "Danh sách ca",
+          "Tìm theo quyền, ngày, trạng thái; nhãn dữ liệu thiếu và kết quả lỗi thời."
+        ],
+        [
+          "Import",
+          "Chọn tệp/sheet/profile; bảng nguồn–đích; preview; lỗi theo hàng/cột; xác nhận mapping."
+        ],
+        [
+          "Nhập tay",
+          "Nhóm hành chính, triệu chứng, sinh hiệu, bệnh sử, xét nghiệm/siêu âm, thuốc, lão khoa; lưu nháp."
+        ],
+        [
+          "Rà soát dữ liệu",
+          "Raw và normalized cạnh nhau; nguồn/đơn vị/thời điểm; chọn giải quyết mâu thuẫn có lý do."
+        ],
+        [
+          "Kết quả",
+          "Banner cảnh báo và phạm vi chưa kiểm tra; bốn tab mô hình; bằng chứng, luật, thiếu dữ liệu; nút bổ sung/chạy lại."
+        ],
+        [
+          "Duyệt",
+          "Đồng ý/từ chối/hoãn từng khuyến nghị; lý do; không có nút “đồng ý tất cả” mặc định."
+        ],
+        [
+          "Quản trị luật",
+          "So sánh version; danh sách điều kiện/đầu ra; test; trạng thái duyệt; kích hoạt và lịch sử."
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "10.2. Quy ước trải nghiệm"
+    },
+    {
+      "type": "paragraph",
+      "text": "Phân biệt “Không”, “Chưa đánh giá”, “Không có dữ liệu”. Trường đo hiển thị đơn vị ngay cạnh giá trị. Cảnh báo có chữ, biểu tượng và mức độ, không chỉ màu. Nhãn khuyến nghị dự thảo và dữ liệu lỗi thời luôn hiện. Điều hướng bàn phím, nhãn đọc màn hình, tương phản và vùng lỗi gắn với trường nhập phải được kiểm tra khi triển khai."
+    },
+    {
+      "type": "paragraph",
+      "text": "Không tự thêm triệu chứng từ ICD; không hiển thị màu xanh cho mô hình chưa đánh giá; không đẩy cảnh báo khẩn xuống dưới tab. Bản xuất có tên cơ sở, mã ca theo quyền, thời điểm, bộ phiên bản, bằng chứng, hạn chế và người xác nhận. Báo cáo nghiên cứu dùng mã giả thay định danh thật."
+    },
+    {
+      "type": "diagram",
+      "id": "14_wireframe"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "11. Yêu cầu phi chức năng, an toàn dữ liệu và vận hành"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "11.1. Mục tiêu đề xuất để đo khi nghiệm thu"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Mã",
+          "Mục tiêu",
+          "Cách kiểm chứng"
+        ],
+        [
+          "NFR01",
+          "Run một snapshot ≤2 giây ở p95, không tính mạng ngoài; 10 run đồng thời trên môi trường nghiệm thu được chốt",
+          "Tập synthetic cùng kích thước, ghi cấu hình máy và warm/cold cache."
+        ],
+        [
+          "NFR02",
+          "Import mẫu 216 dòng hoàn thành chuẩn hóa ≤60 giây trên cấu hình nghiệm thu",
+          "Đo đọc, validation, staging riêng; chưa gồm thao tác người dùng."
+        ],
+        [
+          "NFR03",
+          "100% khuyến nghị có provenance và rule version hoặc lý do chưa hỗ trợ",
+          "Truy vấn đối soát với registry; kiểm tra mẫu UI/báo cáo."
+        ],
+        [
+          "NFR04",
+          "Kết quả quyết định tái lập tuyệt đối với cùng bộ đầu vào/phiên bản",
+          "Replay regression; so sánh canonical output loại metadata biến động."
+        ],
+        [
+          "NFR05",
+          "Không truy cập chéo cơ sở/ca ngoài quyền",
+          "Kiểm thử object-level authorization trên mọi endpoint và tải tệp."
+        ],
+        [
+          "NFR06",
+          "RPO≤24 giờ, RTO≤4 giờ cho giai đoạn thử nghiệm",
+          "Diễn tập restore DB + tệp + ruleset trong môi trường cách ly."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Đây là chỉ tiêu khởi điểm để thống nhất, không phải kết quả benchmark đã đo. SLA production, thời hạn lưu dữ liệu và quy mô thực tế cần chủ hệ thống xác nhận."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "11.2. Bảo vệ dữ liệu"
+    },
+    {
+      "type": "paragraph",
+      "text": "TLS; session/OIDC theo hạ tầng bệnh viện; phân quyền theo vai trò và cơ sở; tài khoản dịch vụ riêng; bí mật ngoài mã nguồn. DB/tệp/backup có mã hóa và kiểm soát khóa. Log kỹ thuật dùng mã ca/run, không ghi tên, mã viện hoặc chuỗi thuốc đầy đủ. Audit ghi thay đổi và truy cập quan trọng trong nơi lưu riêng có kiểm soát sửa."
+    },
+    {
+      "type": "paragraph",
+      "text": "Upload chỉ nhận .xlsx hợp lệ; kiểm tra chữ ký ZIP/OOXML, giới hạn nén/giải nén và số ô, không chạy macro, không truy cập external workbook links, không đánh giá công thức như mã. Ô công thức dùng cached value theo chính sách được duyệt; nếu thiếu hoặc không tin cậy thì yêu cầu xuất values-only, không tự tính công thức lạ."
+    },
+    {
+      "type": "paragraph",
+      "text": "Văn bản import/báo cáo phải escape HTML. Khi xuất CSV, xử lý spreadsheet formula injection cho chuỗi bắt đầu =, +, -, @ theo chính sách; giữ bản raw trong kho có quyền. Tệp lưu tên do hệ thống sinh và nằm ngoài thư mục public; đường dẫn do người dùng nhập không được dùng để ghi trực tiếp."
+    },
+    {
+      "type": "paragraph",
+      "text": "Không mặc định được gửi bệnh án lên mô hình bên ngoài. Thiết kế v1 suy luận trong hạ tầng được cấp phép. Yêu cầu tuân thủ pháp lý, thời hạn lưu và đồng ý nghiên cứu được giao đầu mối pháp chế/cơ sở chốt riêng; tài liệu không tuyên bố chứng nhận tuân thủ."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "11.3. Triển khai, giám sát và khôi phục"
+    },
+    {
+      "type": "diagram",
+      "id": "15_deployment"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tách dev/test/production; dữ liệu dev/test dùng synthetic. CI kiểm tra schema, DSL, test và artifact version; migration có phương án quay lui dữ liệu. Chạy healthcheck backend/worker, theo dõi queue depth, thời gian job, lỗi normalize, tỷ lệ UNKNOWN và DISABLED theo model. Mức cảnh báo khẩn cần được hiển thị trực tiếp trong phiên làm việc; chưa có luồng gửi email/SMS trong v1."
+    },
+    {
+      "type": "paragraph",
+      "text": "Backup đồng bộ DB, kho tệp, registry, ruleset và mapping profiles; kiểm tra khả năng đọc lại và hash sau restore. Khi engine không hoạt động, UI báo “Không thực hiện được đánh giá”, giữ ca và lịch sử; không hiển thị kết quả cũ như kết quả mới. Giới hạn retry; job quá hạn chuyển failed có thể chạy lại với run mới có liên kết."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "12. Kiểm thử và nghiệm thu"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "12.1. Chiến lược"
+    },
+    {
+      "type": "paragraph",
+      "text": "Kiểm thử theo pipeline: parser → mapping → typed facts → dẫn xuất → luật đơn → phối hợp mô hình → UI/review → quyền → replay. Mỗi luật có ca đúng, sai, thiếu dữ liệu, sai đơn vị, mâu thuẫn và biên đúng tại ngưỡng. Expected result được chuyên gia rà soát độc lập với code triển khai."
+    },
+    {
+      "type": "paragraph",
+      "text": "216 dòng S3 chỉ là mẫu cấu trúc/độ đầy đủ, không phải tập chuẩn lâm sàng để đo sensitivity, specificity hay accuracy. Để xác nhận chẩn đoán/điều trị phải có tập ca đã gán nhãn, tiêu chí chọn ca, hội đồng tham chiếu và thiết kế đánh giá riêng."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "12.2. Các nhóm kiểm thử bắt buộc"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Nhóm",
+          "Tình huống điển hình",
+          "Kết quả mong đợi"
+        ],
+        [
+          "Mapping",
+          "Cột HA chưa duyệt, thiếu đơn vị NT-proBNP, K là chuỗi NULL",
+          "AMBIGUOUS/MISSING; không kích hoạt luật phụ thuộc các giá trị này."
+        ],
+        [
+          "Kiểu dữ liệu",
+          "Tuổi 121; chiều cao 0; Nam/Nữ lạ; số dùng dấu phẩy",
+          "Báo lỗi/giữ raw theo policy; không tự ép thành giá trị lâm sàng khác."
+        ],
+        [
+          "Logic ba trạng thái",
+          "FALSE AND UNKNOWN; TRUE OR UNKNOWN; NOT UNKNOWN",
+          "FALSE; TRUE; UNKNOWN."
+        ],
+        [
+          "EF",
+          "40, 40,5, 41, 49, 49,5, 50; thiếu bằng chứng HFpEF",
+          "Biên theo nguồn; khoảng hở trả mơ hồ; EF≥50 một mình chưa đủ."
+        ],
+        [
+          "Stage",
+          "Tiền sử triệu chứng dù hiện tại hết; C đồng thời D",
+          "Không hạ A/B vì hết triệu chứng; D ưu tiên khi đủ điều kiện."
+        ],
+        [
+          "Cảnh báo",
+          "SBP 89/90; RR25/26; HR39/40/130/131; SpO₂89 khi chưa rõ oxy",
+          "Giữ đúng < và >; thiếu oxy không khẳng định nhánh SpO₂ của 1.9."
+        ],
+        [
+          "ACE-I/ARNI",
+          "Dùng đồng thời, khoảng cách 35:59, 36:00; thiếu giờ cuối",
+          "Cảnh báo/không xác minh; ở 36 giờ chỉ nói nhánh khoảng cách đạt, không kết luận toàn bộ thuốc an toàn."
+        ],
+        [
+          "Điều trị",
+          "Chưa rõ chống chỉ định, liều IV 20–40, ngưỡng niệu dạng khoảng",
+          "Không mặc định “không chống chỉ định”; không tự chọn liều/ngưỡng."
+        ],
+        [
+          "Coverage",
+          "Yêu cầu dự báo tử vong hoặc HFimpEF",
+          "NOT_IMPLEMENTED, null, lý do và yêu cầu bổ sung luật."
+        ],
+        [
+          "Giao dịch",
+          "Retry cùng key; key cũ payload mới; hai người sửa",
+          "Cùng resource; 409; 409 revision."
+        ],
+        [
+          "Phân quyền",
+          "Truy cập run/tệp/ca của cơ sở khác, giả actor_id",
+          "403/404 theo policy; actor lấy từ session."
+        ],
+        [
+          "Bảo mật upload",
+          "ZIP quá lớn sau giải nén, công thức, link ngoài, HTML trong ô",
+          "Từ chối/đánh dấu theo policy; không thực thi hoặc mở link ngoài."
+        ],
+        [
+          "Lịch sử",
+          "Sửa K hoặc đơn sau bác sĩ duyệt",
+          "Kết quả cũ lỗi thời; run mới không kế thừa duyệt."
+        ],
+        [
+          "Lô và replay",
+          "Một dòng lỗi giữa lô; chạy lại cùng bundle",
+          "Dòng hợp lệ được giữ; output quyết định tái lập."
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "12.3. Tiêu chí đạt trước thử nghiệm"
+    },
+    {
+      "type": "paragraph",
+      "text": "Các API và màn hình trong phạm vi đã được kiểm thử; 206 biến có registry/coverage; 29 cột có mapping; 23 luật có source/test/reviewer/status; không có output trống bị hiểu là âm tính. Các điểm cần chốt ảnh hưởng luật đã được giải quyết hoặc luật giữ disabled với trạng thái rõ ràng. Không có lỗi chặn về quyền, sai đơn vị, suy diễn từ thiếu dữ liệu hay mất audit."
+    },
+    {
+      "type": "paragraph",
+      "text": "Chạy UAT: một lô tương tự S3; một ca nhập tay đầy đủ; một ca thiếu EF; một ca thuốc chưa nhận dạng; một ca thay đơn sau duyệt; một ca có cảnh báo nghiêm trọng; replay và khôi phục dữ liệu. Người phụ trách lâm sàng ký ngữ nghĩa luật; QA ký kiểm thử; chủ hệ thống ký phạm vi và vận hành. Chưa có hoạt động kiểm thử phần mềm thực tế nào được tuyên bố hoàn tất trong hồ sơ thiết kế này."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "13. Ma trận khoảng trống và quyết định cần chốt"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "ID",
+          "Quyết định",
+          "Người chịu trách nhiệm đề xuất",
+          "Ảnh hưởng nếu chưa chốt"
+        ],
+        [
+          "Q01",
+          "SoVaoVien là mã gì; SoTiepNhan có duy nhất theo cơ sở/năm không",
+          "Chủ dữ liệu HIS",
+          "Chưa tự hợp nhất người bệnh/ghi đè lượt khám."
+        ],
+        [
+          "Q02",
+          "Ý nghĩa HuyetApCao/HuyetApThap và tư thế đo",
+          "HIS + lâm sàng",
+          "Chưa dùng SBP/DBP từ hai cột cho luật."
+        ],
+        [
+          "Q03",
+          "Đơn vị, ngữ cảnh và thời điểm xét nghiệm của từng cột",
+          "LIS + lâm sàng",
+          "Các nhánh ngưỡng xét nghiệm chưa đánh giá được."
+        ],
+        [
+          "Q04",
+          "Ngữ nghĩa NOT triệu chứng; Stage B/C; vai trò peptide",
+          "Hội đồng lâm sàng",
+          "Luật Stage/nhận định cần review, chưa kích hoạt."
+        ],
+        [
+          "Q05",
+          "HFmrEF thiếu trong enum; EF số thực ở khoảng hở; HFimpEF",
+          "Lâm sàng + kiến trúc dữ liệu",
+          "Schema/rule version cần cập nhật; không tự phân nhóm khoảng hở."
+        ],
+        [
+          "Q06",
+          "Định nghĩa lớn tuổi, frailty, suy giảm nhận thức và thang đo",
+          "Lão khoa + tim mạch",
+          "Chưa chạy chắc chắn 2.4/4.4."
+        ],
+        [
+          "Q07",
+          "Định nghĩa ổn định, điều trị tối ưu và chống chỉ định từng thuốc",
+          "Tim mạch + dược lâm sàng",
+          "M3 chỉ có thể hiển thị phạm vi thiết kế, không cá thể hóa đủ."
+        ],
+        [
+          "Q08",
+          "Liều lợi tiểu, tương đương, ngưỡng đáp ứng, mốc đo, tối đa",
+          "Tim mạch + hồi sức",
+          "3.5/3.6 không tự chọn hoặc tăng liều."
+        ],
+        [
+          "Q09",
+          "Ngưỡng K/thận, AND–OR, mức độ theo nhóm thuốc",
+          "Dược lâm sàng + tim mạch",
+          "4.2 chưa có predicate đơn trị để phát hành."
+        ],
+        [
+          "Q10",
+          "Phạm vi A–D và ngoại lệ từng thuốc trong 4.3",
+          "Dược lâm sàng",
+          "Chưa coi mọi thuốc nhóm đó đều tuyệt đối chống chỉ định."
+        ],
+        [
+          "Q11",
+          "Danh mục biệt dược, thuốc phối hợp, đếm đa thuốc, thời điểm ACE-I",
+          "Dược + HIS",
+          "Không thể cam kết bao phủ an toàn thuốc chỉ từ chuỗi Thuoc."
+        ],
+        [
+          "Q12",
+          "Các đầu ra vượt 23 luật: dự báo, nguyên nhân, Stage A/B/D điều trị",
+          "Chủ sản phẩm + lâm sàng",
+          "Giữ NOT_IMPLEMENTED/PARTIAL theo ma trận."
+        ],
+        [
+          "Q13",
+          "TTL kết quả, giới hạn tệp, SLA, lưu dữ liệu và quyền theo cơ sở",
+          "Chủ hệ thống + bảo mật",
+          "Chưa chốt cấu hình production; thử nghiệm có cấu hình riêng."
+        ],
+        [
+          "Q14",
+          "Phiên bản hướng dẫn lâm sàng làm chuẩn và quy trình cập nhật",
+          "Hội đồng lâm sàng",
+          "Không tuyên bố bộ luật S1 phù hợp hướng dẫn hiện hành."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Các mục Q không chặn việc triển khai parser, staging, schema, UI nhập liệu, trace và bộ test. Chúng chặn riêng việc phát hành những luật có ngữ nghĩa chưa chốt. Nhờ vậy nhóm phát triển có thể triển khai hạ tầng với dữ liệu synthetic trong khi chuyên gia hoàn thiện luật."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "14. Kế hoạch thực hiện và hồ sơ bàn giao"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "14.1. Các chặng theo điều kiện hoàn thành"
+    },
+    {
+      "type": "paragraph",
+      "text": "Chặng 1 — Chốt nguồn và schema: xác nhận 29 cột, định danh, đơn vị, 206 biến, enums và trường mở rộng; đầu ra là mapping profile có ký duyệt và schema v1."
+    },
+    {
+      "type": "paragraph",
+      "text": "Chặng 2 — Dựng nhập liệu: import/staging/preview, nhập tay, validation, revision/snapshot; đầu ra là luồng nhập tạo cùng canonical snapshot cho ca tương đương."
+    },
+    {
+      "type": "paragraph",
+      "text": "Chặng 3 — Dựng engine và registry: DSL typed, logic ba trạng thái, explanation, bộ phiên bản; đầu ra là test engine và replay với luật synthetic trước khi nạp luật lâm sàng được duyệt."
+    },
+    {
+      "type": "paragraph",
+      "text": "Chặng 4 — Hoàn thiện bốn mô hình: triển khai theo ma trận bao phủ, giải quyết Q04–Q12, thêm test biên; đầu ra là bundle luật đủ điều kiện phê duyệt và báo cáo coverage."
+    },
+    {
+      "type": "paragraph",
+      "text": "Chặng 5 — Review và vận hành thử: UI, quyết định bác sĩ, quyền, báo cáo, giám sát, backup/restore; đầu ra là biên bản UAT và danh sách giới hạn đã chấp nhận."
+    },
+    {
+      "type": "paragraph",
+      "text": "Không ước tính lịch theo tuần khi chưa biết nhân sự, công nghệ và tốc độ phê duyệt lâm sàng. Mỗi chặng có cổng nghiệm thu nên dễ đưa vào kế hoạch dự án thật."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "14.2. Các quyết định kiến trúc"
+    },
+    {
+      "type": "paragraph",
+      "text": "ADR01: Một backend theo module và worker, lý do là cùng vòng đời dữ liệu và bundle luật; tách dịch vụ khi có bằng chứng nhu cầu vận hành. ADR02: Canonical snapshot bất biến dùng chung bốn mô hình để ngăn dữ liệu lệch và hỗ trợ replay. ADR03: DSL typed + logic ba trạng thái thay cho code thực thi tùy ý và bool mặc định. ADR04: Registry giữ đủ S2 nhưng output vượt luật trả chưa hỗ trợ. ADR05: Kết quả và quyết định bác sĩ là hai loại thực thể, giúp phân biệt suy luận với quyết định thực tế."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "14.3. Danh mục tệp trong gói"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Tệp/thư mục",
+          "Nội dung"
+        ],
+        [
+          "Phan_tich_thiet_ke_he_thong.docx / .html",
+          "Báo cáo chính có sơ đồ đã dựng, bảng luật, yêu cầu, dữ liệu, API, kiểm thử và quyết định. HTML xem được offline."
+        ],
+        [
+          "phu_luc/tu_dien_206_bien.csv",
+          "Toàn bộ 206 biến gốc, tọa độ nguồn, model, direction, kiểu và danh mục gốc."
+        ],
+        [
+          "phu_luc/bao_phu_206_bien.csv",
+          "Khả năng lấy dữ liệu/chạy luật theo từng biến; không đánh đồng có tên trong schema với đã có luật."
+        ],
+        [
+          "phu_luc/anh_xa_29_cot.csv",
+          "Ma trận ánh xạ Excel đầy đủ, phép chuyển và phần cần xác nhận."
+        ],
+        [
+          "phu_luc/rules_catalog.json / .csv",
+          "23 luật, logic đặc tả, nguồn và vấn đề cần chốt; chưa bật thực thi."
+        ],
+        [
+          "phu_luc/truy_vet_yeu_cau.csv / kiem_thu.csv",
+          "FR → UC → sơ đồ → kiểm thử và các ca kiểm thử synthetic/biên."
+        ],
+        [
+          "contracts/openapi.json",
+          "Đặc tả API đề xuất OpenAPI 3.1, quyền và schema request/response."
+        ],
+        [
+          "contracts/canonical_snapshot.schema.json / model_registry.json",
+          "Schema dữ kiện và đủ 206 biến với direction; trường mở rộng và alias dùng chung."
+        ],
+        [
+          "contracts/rule.schema.json / examples/luat_1_5_dsl.json",
+          "Schema DSL typed và ví dụ AST disabled; tham số nguồn ở parameters_draft.json."
+        ],
+        [
+          "examples/ca_benh_gia_lap.json",
+          "Ví dụ hoàn toàn giả lập để minh họa cấu trúc, không phải ca tư vấn hoặc kết quả chạy engine."
+        ],
+        [
+          "so_do/*.svg, *.png, *.mmd",
+          "15 sơ đồ có ảnh xem ngay và mã Mermaid để chỉnh sửa."
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "14.4. Trình tự rà soát đề nghị"
+    },
+    {
+      "type": "paragraph",
+      "text": "Chủ dữ liệu rà soát mục 1 và 6; chuyên gia lâm sàng rà mục 8 và Q04–Q12; kiến trúc sư/phát triển rà mục 5–9; QA rà mục 3 và 12; chủ hệ thống rà mục 11. Việc chấp nhận hồ sơ thiết kế không tự đồng nghĩa cho phép đưa bộ luật chưa duyệt vào sử dụng lâm sàng."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Phụ lục A. Từ ngữ và quy ước"
+    },
+    {
+      "type": "paragraph",
+      "text": "CDSS: hệ hỗ trợ quyết định lâm sàng. Rule-based: suy luận từ điều kiện tường minh. Fact: dữ kiện có kiểu và nguồn. Snapshot: bản đóng băng các dữ kiện của một revision. Run: một lần đánh giá snapshot với bundle luật. Coverage: phạm vi biến/luật thực sự được triển khai và đánh giá. Provenance: nguồn và đường biến đổi của giá trị/kết luận. UNKNOWN: chưa xác định được điều kiện, không đồng nghĩa FALSE."
+    },
+    {
+      "type": "paragraph",
+      "text": "HF/HFrEF/HFmrEF/HFpEF/HFimpEF giữ các tên phân nhóm theo tài liệu; điều kiện áp dụng phải dựa vào luật đã phê duyệt. Thuật ngữ Đề xuất/Khuyến nghị trong hệ thống luôn đi kèm trạng thái xác nhận của bác sĩ khi liên quan điều trị."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Phụ lục B. Nguồn đối chiếu và giới hạn thẩm định"
+    },
+    {
+      "type": "paragraph",
+      "text": "S1 và S2 là hai đầu vào chính của hồ sơ, S3 là mẫu cấu trúc dữ liệu. Toàn bộ 23 luật có liên kết ID đến đề mục/nhãn luật trong S1; toàn bộ 206 biến có tọa độ dòng trong sheet Trường dữ liệu của S2. Số liệu khảo sát S3 chỉ phản ánh đúng tệp đã đọc, không đại diện phân bố bệnh nhân ngoài tệp."
+    },
+    {
+      "type": "paragraph",
+      "text": "Đối chiếu ngoài được giới hạn ở ESC 2021: mục 4.2 mô tả peptide bài niệu để hỗ trợ loại trừ; mục 11.1 phân biệt ngưỡng loại trừ suy tim cấp với ngưỡng rule-in. Tham khảo: https://academic.oup.com/eurheartj/article/42/36/3599/6358045. Không thực hiện tổng quan bằng chứng hoặc cập nhật toàn bộ guideline trong phạm vi yêu cầu thiết kế. Phiên bản hướng dẫn chính thức để vận hành cần được hội đồng lâm sàng chọn và ghi vào ruleset."
+    }
+  ],
+  "drawings": [
+    {
+      "id": "01_context",
+      "title": "Bối cảnh hệ thống",
+      "w": 1000,
+      "h": 580
+    },
+    {
+      "id": "02_usecase",
+      "title": "Các ca sử dụng và tác nhân",
+      "w": 1000,
+      "h": 680
+    },
+    {
+      "id": "03_activity",
+      "title": "Hoạt động từ nhập liệu đến xác nhận",
+      "w": 1000,
+      "h": 900
+    },
+    {
+      "id": "04_dfd",
+      "title": "Luồng dữ liệu mức 1",
+      "w": 1000,
+      "h": 810
+    },
+    {
+      "id": "05_sequence_import",
+      "title": "Trình tự nhập Excel và chạy lô",
+      "w": 1100,
+      "h": 932
+    },
+    {
+      "id": "06_sequence_manual",
+      "title": "Trình tự nhập tay, an toàn thuốc và xác nhận",
+      "w": 1100,
+      "h": 932
+    },
+    {
+      "id": "07_state_case",
+      "title": "Trạng thái dữ liệu và kết quả của ca",
+      "w": 1000,
+      "h": 700
+    },
+    {
+      "id": "08_architecture",
+      "title": "Kiến trúc module đề xuất",
+      "w": 1000,
+      "h": 790
+    },
+    {
+      "id": "09_models",
+      "title": "Phụ thuộc giữa bốn mô hình",
+      "w": 1000,
+      "h": 950
+    },
+    {
+      "id": "10_erd",
+      "title": "Mô hình thực thể và quan hệ chính",
+      "w": 1100,
+      "h": 1110
+    },
+    {
+      "id": "11_class",
+      "title": "Thiết kế lớp / trách nhiệm module",
+      "w": 1000,
+      "h": 760
+    },
+    {
+      "id": "12_diagnosis",
+      "title": "Cây quyết định Stage — cách diễn giải cần duyệt",
+      "w": 1000,
+      "h": 730
+    },
+    {
+      "id": "13_rule_lifecycle",
+      "title": "Vòng đời phiên bản luật",
+      "w": 1000,
+      "h": 610
+    },
+    {
+      "id": "14_wireframe",
+      "title": "Phác thảo màn hình kết quả một ca",
+      "w": 1000,
+      "h": 760
+    },
+    {
+      "id": "15_deployment",
+      "title": "Triển khai và ranh giới truy cập",
+      "w": 1000,
+      "h": 730
+    }
+  ]
+}

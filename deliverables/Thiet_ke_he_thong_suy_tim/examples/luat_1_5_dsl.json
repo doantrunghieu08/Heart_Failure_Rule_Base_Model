@@ -1,0 +1,45 @@
+{
+  "rule_id": "1.5",
+  "version": "draft-1",
+  "model_id": 1,
+  "source_ref": "S1 / MODEL 1 / Luật 1.5",
+  "status": "DRAFT",
+  "execution_enabled": false,
+  "dependencies": [
+    "ext.hf_confirmed",
+    "echo.ef"
+  ],
+  "condition": {
+    "all": [
+      {
+        "fact": "ext.hf_confirmed",
+        "op": "eq",
+        "operand": {
+          "literal": true
+        }
+      },
+      {
+        "fact": "echo.ef",
+        "op": "lte",
+        "operand": {
+          "parameter": "ef_hfref_max"
+        },
+        "required_unit": "%",
+        "required_context": {}
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "key": "kieu_hinh_ef",
+      "value": "HFrEF",
+      "severity": "NONE"
+    }
+  ],
+  "missing_policy": "PROPAGATE_UNKNOWN",
+  "parameter_set_version": "S1-transcription-draft",
+  "test_refs": [
+    "T09",
+    "T38"
+  ]
+}

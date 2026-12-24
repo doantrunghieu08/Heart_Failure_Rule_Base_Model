@@ -1,0 +1,451 @@
+{
+  "artifact_type": "SPECIFICATION_ONLY",
+  "execution_enabled": false,
+  "rules": [
+    {
+      "rule_id": "1.1",
+      "model_id": 1,
+      "title": "Stage A",
+      "source_ref": "S1:MODEL 1 / Luật 1.1",
+      "logic_spec": "NOT S AND NOT O AND R",
+      "output_keys": [
+        "xac_suat_suy_tim"
+      ],
+      "unresolved": "Âm tính được khảo sát đầy đủ; lịch sử triệu chứng",
+      "decision_refs": [
+        "Q04"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "1.2",
+      "model_id": 1,
+      "title": "Stage B",
+      "source_ref": "S1:MODEL 1 / Luật 1.2",
+      "logic_spec": "NOT S AND (O OR Pout)",
+      "output_keys": [
+        "xac_suat_suy_tim"
+      ],
+      "unresolved": "Dấu ngoặc; vai trò peptide",
+      "decision_refs": [
+        "Q04"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "1.3",
+      "model_id": 1,
+      "title": "Stage C",
+      "source_ref": "S1:MODEL 1 / Luật 1.3",
+      "logic_spec": "S AND (O OR Pout)",
+      "output_keys": [
+        "xac_suat_suy_tim"
+      ],
+      "unresolved": "Dấu ngoặc; peptide không tự xác nhận chẩn đoán",
+      "decision_refs": [
+        "Q04"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "1.4",
+      "model_id": 1,
+      "title": "Stage D",
+      "source_ref": "S1:MODEL 1 / Luật 1.4",
+      "logic_spec": "C_criteria AND nyha=IV AND refractory_optimal",
+      "output_keys": [
+        "xac_suat_suy_tim"
+      ],
+      "unresolved": "Định nghĩa điều trị tối ưu và dai dẳng",
+      "decision_refs": [
+        "Q04",
+        "Q07"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "1.5",
+      "model_id": 1,
+      "title": "HFrEF",
+      "source_ref": "S1:MODEL 1 / Luật 1.5",
+      "logic_spec": "hf_confirmed AND EF<=40",
+      "output_keys": [
+        "kieu_hinh_ef"
+      ],
+      "unresolved": "Nguồn xác nhận HF",
+      "decision_refs": [
+        "Q04",
+        "Q05"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "1.6",
+      "model_id": 1,
+      "title": "HFmrEF",
+      "source_ref": "S1:MODEL 1 / Luật 1.6",
+      "logic_spec": "hf_confirmed AND EF>=41 AND EF<=49",
+      "output_keys": [
+        "kieu_hinh_ef"
+      ],
+      "unresolved": "Enum S2 thiếu HFmrEF; khoảng hở số thực",
+      "decision_refs": [
+        "Q05"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "1.7",
+      "model_id": 1,
+      "title": "HFpEF",
+      "source_ref": "S1:MODEL 1 / Luật 1.7",
+      "logic_spec": "hf_symptoms AND EF>=50 AND diastolic_evidence",
+      "output_keys": [
+        "kieu_hinh_ef"
+      ],
+      "unresolved": "Bằng chứng khách quan phù hợp",
+      "decision_refs": [
+        "Q04",
+        "Q05"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "1.8",
+      "model_id": 1,
+      "title": "Suy tim cấp",
+      "source_ref": "S1:MODEL 1 / Luật 1.8",
+      "logic_spec": "rapid_need_urgent AND Pacute",
+      "output_keys": [
+        "benh_canh_suy_tim"
+      ],
+      "unresolved": "Phân biệt ngưỡng rule-out/rule-in",
+      "decision_refs": [
+        "Q04"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "1.9",
+      "model_id": 1,
+      "title": "Cảnh báo khẩn",
+      "source_ref": "S1:MODEL 1 / Luật 1.9",
+      "logic_spec": "acute_hf AND (SBP<90 OR RR>25 OR HR<40 OR HR>130 OR (SpO2<90 AND on_oxygen) OR respiratory_effort)",
+      "output_keys": [
+        "canh_bao_cap_cuu"
+      ],
+      "unresolved": "Không bỏ qua dấu hiệu khẩn nếu chẩn đoán chưa đủ; chính sách độc lập phải duyệt",
+      "decision_refs": [
+        "Q02",
+        "Q03",
+        "Q04"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "2.1",
+      "model_id": 2,
+      "title": "Bộ chẩn đoán ban đầu",
+      "source_ref": "S1:MODEL 2 / Luật 2.1",
+      "logic_spec": "hf_suspected_by_history_risk_symptoms",
+      "output_keys": [
+        "goi_y_ecg",
+        "goi_y_bnp_ntprobnp",
+        "goi_y_sieu_am_tim",
+        "goi_y_xquang_tim_phoi"
+      ],
+      "unresolved": "Định nghĩa nghi ngờ, độ ưu tiên, hiệu lực kết quả",
+      "decision_refs": [
+        "Q04",
+        "Q13"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "2.2",
+      "model_id": 2,
+      "title": "Xét nghiệm thường quy",
+      "source_ref": "S1:MODEL 2 / Luật 2.2",
+      "logic_spec": "hf_suspected OR hf_confirmed",
+      "output_keys": [
+        "goi_y_cong_thuc_mau",
+        "goi_y_ure_creatinin_egfr",
+        "goi_y_kali_natri",
+        "goi_y_chuc_nang_gan",
+        "goi_y_duong_huyet_hba1c",
+        "goi_y_tsh",
+        "goi_y_ferritin_tsat"
+      ],
+      "unresolved": "Hiệu lực kết quả; mục đích",
+      "decision_refs": [
+        "Q13"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "2.3",
+      "model_id": 2,
+      "title": "Thăm dò mạch vành",
+      "source_ref": "S1:MODEL 2 / Luật 2.3",
+      "logic_spec": "HFrEF AND (anginal_pain OR prior_MI OR pathological_Q)",
+      "output_keys": [
+        "goi_y_danh_gia_mach_vanh"
+      ],
+      "unresolved": "Nhánh nguy cơ thấp/trung bình hoặc đau dù tối ưu",
+      "decision_refs": [
+        "Q04",
+        "Q07"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "2.4",
+      "model_id": 2,
+      "title": "Thăm dò amyloidosis",
+      "source_ref": "S1:MODEL 2 / Luật 2.4",
+      "logic_spec": "older AND symptomatic_HFpEF AND unexplained_LVH",
+      "output_keys": [
+        "goi_y_mri_tim",
+        "goi_y_xet_nghiem_amyloidosis"
+      ],
+      "unresolved": "Định nghĩa lớn tuổi; nhánh chọn phương pháp",
+      "decision_refs": [
+        "Q06"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "3.1",
+      "model_id": 3,
+      "title": "Bốn trụ cột",
+      "source_ref": "S1:MODEL 3 / Luật 3.1",
+      "logic_spec": "chronic AND stage=C AND HFrEF AND stable AND no_severe_contraindications",
+      "output_keys": [
+        "dieu_tri_stage_c"
+      ],
+      "unresolved": "Chống chỉ định theo nhóm, ổn định, lựa chọn thuốc",
+      "decision_refs": [
+        "Q07"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "3.2",
+      "model_id": 3,
+      "title": "Lợi tiểu uống",
+      "source_ref": "S1:MODEL 3 / Luật 3.2",
+      "logic_spec": "HFrEF AND congestion",
+      "output_keys": [
+        "dieu_tri_stage_c"
+      ],
+      "unresolved": "Chưa có công thức liều theo cân nặng",
+      "decision_refs": [
+        "Q07",
+        "Q08"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "3.3",
+      "model_id": 3,
+      "title": "Điều trị HFmrEF",
+      "source_ref": "S1:MODEL 3 / Luật 3.3",
+      "logic_spec": "HFmrEF",
+      "output_keys": [
+        "dieu_tri_stage_c"
+      ],
+      "unresolved": "Bổ sung enum và cá thể hóa, chống chỉ định",
+      "decision_refs": [
+        "Q05",
+        "Q07"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "3.4",
+      "model_id": 3,
+      "title": "Điều trị HFpEF",
+      "source_ref": "S1:MODEL 3 / Luật 3.4",
+      "logic_spec": "HFpEF",
+      "output_keys": [
+        "dieu_tri_stage_c"
+      ],
+      "unresolved": "Mục tiêu bệnh đồng mắc và chống chỉ định",
+      "decision_refs": [
+        "Q07"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "3.5",
+      "model_id": 3,
+      "title": "Lợi tiểu IV",
+      "source_ref": "S1:MODEL 3 / Luật 3.5",
+      "logic_spec": "acute_hf AND congestion",
+      "output_keys": [
+        "xu_tri_decompensated_hf"
+      ],
+      "unresolved": "Khoảng liều 20–40 mg, 1–2 lần liều uống; chưa có cách chọn",
+      "decision_refs": [
+        "Q08"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "3.6",
+      "model_id": 3,
+      "title": "Đánh giá đáp ứng lợi tiểu",
+      "source_ref": "S1:MODEL 3 / Luật 3.6",
+      "logic_spec": "after_IV AND poor_response_at_2h_6h",
+      "output_keys": [
+        "xu_tri_decompensated_hf",
+        "ke_hoach_theo_doi"
+      ],
+      "unresolved": "Na niệu <50–70; niệu <600 hoặc <100–150/h; AND–OR và max chưa chốt",
+      "decision_refs": [
+        "Q08"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "4.1",
+      "model_id": 4,
+      "title": "ACE-I / ARNI",
+      "source_ref": "S1:MODEL 4 / Luật 4.1",
+      "logic_spec": "ARNI_planned_or_current AND ACEI_current_or_recent",
+      "output_keys": [
+        "tuong_tac_thuoc_thuoc",
+        "chong_chi_dinh",
+        "thuoc_suy_tim_dac_hieu"
+      ],
+      "unresolved": "Kiểm tra đồng thời và khoảng cách >=36h với thời điểm xác minh",
+      "decision_refs": [
+        "Q11"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "4.2",
+      "model_id": 4,
+      "title": "Kali và chức năng thận",
+      "source_ref": "S1:MODEL 4 / Luật 4.2",
+      "logic_spec": "RAAS_or_MRA AND biochemical_alarm_PENDING",
+      "output_keys": [
+        "canh_bao_nguy_co",
+        "thuoc_suy_tim_dac_hieu",
+        "khuyen_nghi_chinh_lieu",
+        "ke_hoach_xet_nghiem_theo_doi"
+      ],
+      "unresolved": "K>5.0 hoặc >5.5 không nhất quán; AND–OR thận/K chưa rõ",
+      "decision_refs": [
+        "Q03",
+        "Q09"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "4.3",
+      "model_id": 4,
+      "title": "Thuốc làm nặng HF",
+      "source_ref": "S1:MODEL 4 / Luật 4.3",
+      "logic_spec": "HF_scope_PENDING AND newly_added_risky_drug",
+      "output_keys": [
+        "tuong_tac_thuoc_benh",
+        "thuoc_lam_nang_suy_tim"
+      ],
+      "unresolved": "Stage A chỉ nguy cơ; ngoại lệ nhóm thuốc",
+      "decision_refs": [
+        "Q10",
+        "Q11"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    },
+    {
+      "rule_id": "4.4",
+      "model_id": 4,
+      "title": "Đa thuốc / tư thế",
+      "source_ref": "S1:MODEL 4 / Luật 4.4",
+      "logic_spec": "med_count>=5 AND geriatric_condition AND orthostatic_SBP_drop>=20",
+      "output_keys": [
+        "phat_hien_da_thuoc",
+        "don_gian_hoa_phac_do",
+        "giam_ngung_thuoc"
+      ],
+      "unresolved": "Cách đếm, tư thế/mốc đo, frailty và nhận thức",
+      "decision_refs": [
+        "Q06",
+        "Q11"
+      ],
+      "status": "DRAFT_REQUIRES_CLINICAL_APPROVAL",
+      "execution_enabled": false,
+      "parameter_set_version": null,
+      "test_policy": "true/false/unknown + boundaries + invalid units + source conflict"
+    }
+  ]
+}

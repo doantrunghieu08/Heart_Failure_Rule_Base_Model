@@ -1,0 +1,225 @@
+﻿SHEET: Trường dữ liệu DIM:  ROWS: 207
+A1=STT | B1=Tên biến | C1=Câu hỏi / Nhãn trường | D1=Loại dữ liệu | E1=Lựa chọn / Cấu trúc | F1=Nguồn nhập liệu | G1=Model | H1=Hướng
+A2=1.0 | B2=tuoi | C2=Tuổi | D2=Số nguyên | E2=0–120 tuổi | F2=HIS/EMR – tự động hoặc bác sĩ nhập | G2=Model 1 – AI Diagnosis | H2=Đầu vào
+A3=2.0 | B3=gioi_tinh | C3=Giới tính | D3=Một lựa chọn | E3=Nam; Nữ | F3=HIS/EMR – tự động hoặc bác sĩ nhập | G3=Model 1 – AI Diagnosis | H3=Đầu vào
+A4=3.0 | B4=chieu_cao | C4=Chiều cao | D4=Số thực | E4=cm | F4=HIS/EMR – tự động hoặc bác sĩ nhập | G4=Model 1 – AI Diagnosis | H4=Đầu vào
+A5=4.0 | B5=can_nang | C5=Cân nặng | D5=Số thực | E5=kg | F5=HIS/EMR – tự động hoặc bác sĩ nhập | G5=Model 1 – AI Diagnosis | H5=Đầu vào
+A6=5.0 | B6=bmi | C6=BMI | D6=Số thực | E6=kg/m²; có thể tính từ chiều cao và cân nặng | F6=HIS/EMR – tự động hoặc bác sĩ nhập | G6=Model 1 – AI Diagnosis | H6=Đầu vào
+A7=6.0 | B7=kho_tho_khi_gang_suc | C7=Khó thở khi gắng sức | D7=Nhị phân | E7=Có; Không | F7=Bác sĩ/điều dưỡng nhập | G7=Model 1 – AI Diagnosis | H7=Đầu vào
+A8=7.0 | B8=kho_tho_khi_nam | C8=Khó thở khi nằm | D8=Nhị phân | E8=Có; Không | F8=Bác sĩ/điều dưỡng nhập | G8=Model 1 – AI Diagnosis | H8=Đầu vào
+A9=8.0 | B9=kho_tho_kich_phat_ve_dem | C9=Khó thở kịch phát về đêm | D9=Nhị phân | E9=Có; Không | F9=Bác sĩ/điều dưỡng nhập | G9=Model 1 – AI Diagnosis | H9=Đầu vào
+A10=9.0 | B10=met_moi | C10=Mệt mỏi | D10=Nhị phân | E10=Có; Không | F10=Bác sĩ/điều dưỡng nhập | G10=Model 1 – AI Diagnosis | H10=Đầu vào
+A11=10.0 | B11=giam_kha_nang_gang_suc | C11=Giảm khả năng gắng sức | D11=Nhị phân | E11=Có; Không | F11=Bác sĩ/điều dưỡng nhập | G11=Model 1 – AI Diagnosis | H11=Đầu vào
+A12=11.0 | B12=phu_hai_chi_duoi | C12=Phù hai chi dưới | D12=Nhị phân | E12=Có; Không | F12=Bác sĩ/điều dưỡng nhập | G12=Model 1 – AI Diagnosis | H12=Đầu vào
+A13=12.0 | B13=tang_can_nhanh | C13=Tăng cân nhanh | D13=Nhị phân | E13=Có; Không | F13=Bác sĩ/điều dưỡng nhập | G13=Model 1 – AI Diagnosis | H13=Đầu vào
+A14=13.0 | B14=dau_nguc | C14=Đau ngực | D14=Nhị phân | E14=Có; Không | F14=Bác sĩ/điều dưỡng nhập | G14=Model 1 – AI Diagnosis | H14=Đầu vào
+A15=14.0 | B15=hoi_hop | C15=Hồi hộp | D15=Nhị phân | E15=Có; Không | F15=Bác sĩ/điều dưỡng nhập | G15=Model 1 – AI Diagnosis | H15=Đầu vào
+A16=15.0 | B16=ngat | C16=Ngất | D16=Nhị phân | E16=Có; Không | F16=Bác sĩ/điều dưỡng nhập | G16=Model 1 – AI Diagnosis | H16=Đầu vào
+A17=16.0 | B17=lu_lan_sang | C17=Lú lẫn hoặc sảng | D17=Nhị phân | E17=Có; Không | F17=Bác sĩ/điều dưỡng nhập | G17=Model 1 – AI Diagnosis | H17=Đầu vào
+A18=17.0 | B18=te_nga | C18=Té ngã | D18=Nhị phân | E18=Có; Không | F18=Bác sĩ/điều dưỡng nhập | G18=Model 1 – AI Diagnosis | H18=Đầu vào
+A19=18.0 | B19=chan_an | C19=Chán ăn | D19=Nhị phân | E19=Có; Không | F19=Bác sĩ/điều dưỡng nhập | G19=Model 1 – AI Diagnosis | H19=Đầu vào
+A20=19.0 | B20=mat_ngu | C20=Mất ngủ | D20=Nhị phân | E20=Có; Không | F20=Bác sĩ/điều dưỡng nhập | G20=Model 1 – AI Diagnosis | H20=Đầu vào
+A21=20.0 | B21=giam_van_dong | C21=Giảm vận động | D21=Nhị phân | E21=Có; Không | F21=Bác sĩ/điều dưỡng nhập | G21=Model 1 – AI Diagnosis | H21=Đầu vào
+A22=21.0 | B22=giam_kha_nang_tu_cham_soc | C22=Giảm khả năng tự chăm sóc | D22=Nhị phân | E22=Có; Không | F22=Bác sĩ/điều dưỡng nhập | G22=Model 1 – AI Diagnosis | H22=Đầu vào
+A23=22.0 | B23=suy_giam_chuc_nang_khong_giai_thich | C23=Suy giảm chức năng không giải thích được | D23=Nhị phân | E23=Có; Không | F23=Bác sĩ/điều dưỡng nhập | G23=Model 1 – AI Diagnosis | H23=Đầu vào
+A24=23.0 | B24=ha_t_the_nam_ngoi | C24=Huyết áp khi nằm/ngồi | D24=Số đo / nhị phân | E24=mmHg; tâm thu/tâm trương | F24=Bác sĩ/điều dưỡng nhập | G24=Model 1 – AI Diagnosis | H24=Đầu vào
+A25=24.0 | B25=ha_t_the_dung | C25=Huyết áp khi đứng | D25=Số đo / nhị phân | E25=mmHg; tâm thu/tâm trương | F25=Bác sĩ/điều dưỡng nhập | G25=Model 1 – AI Diagnosis | H25=Đầu vào
+A26=25.0 | B26=mach | C26=Mạch | D26=Số đo / nhị phân | E26=lần/phút | F26=Bác sĩ/điều dưỡng nhập | G26=Model 1 – AI Diagnosis | H26=Đầu vào
+A27=26.0 | B27=nhip_tho | C27=Nhịp thở | D27=Số đo / nhị phân | E27=lần/phút | F27=Bác sĩ/điều dưỡng nhập | G27=Model 1 – AI Diagnosis | H27=Đầu vào
+A28=27.0 | B28=spo2 | C28=SpO₂ | D28=Số đo / nhị phân | E28=% | F28=Bác sĩ/điều dưỡng nhập | G28=Model 1 – AI Diagnosis | H28=Đầu vào
+A29=28.0 | B29=tinh_mach_co_noi | C29=Tĩnh mạch cổ nổi | D29=Số đo / nhị phân | E29=Có; Không | F29=Bác sĩ/điều dưỡng nhập | G29=Model 1 – AI Diagnosis | H29=Đầu vào
+A30=29.0 | B30=phan_hoi_gan_tinh_mach_co | C30=Phản hồi gan–tĩnh mạch cổ dương tính | D30=Số đo / nhị phân | E30=Có; Không | F30=Bác sĩ/điều dưỡng nhập | G30=Model 1 – AI Diagnosis | H30=Đầu vào
+A31=30.0 | B31=tieng_tim_t3 | C31=Tiếng tim T3 | D31=Số đo / nhị phân | E31=Có; Không | F31=Bác sĩ/điều dưỡng nhập | G31=Model 1 – AI Diagnosis | H31=Đầu vào
+A32=31.0 | B32=ran_am_phoi | C32=Ran ẩm ở phổi | D32=Số đo / nhị phân | E32=Có; Không | F32=Bác sĩ/điều dưỡng nhập | G32=Model 1 – AI Diagnosis | H32=Đầu vào
+A33=32.0 | B33=phu_ngoai_bien | C33=Phù ngoại biên | D33=Số đo / nhị phân | E33=Có; Không | F33=Bác sĩ/điều dưỡng nhập | G33=Model 1 – AI Diagnosis | H33=Đầu vào
+A34=33.0 | B34=gan_to | C34=Gan to | D34=Số đo / nhị phân | E34=Có; Không | F34=Bác sĩ/điều dưỡng nhập | G34=Model 1 – AI Diagnosis | H34=Đầu vào
+A35=34.0 | B35=co_truong | C35=Cổ trướng | D35=Số đo / nhị phân | E35=Có; Không | F35=Bác sĩ/điều dưỡng nhập | G35=Model 1 – AI Diagnosis | H35=Đầu vào
+A36=35.0 | B36=giam_tuoi_mau_ngoai_vi | C36=Dấu hiệu giảm tưới máu ngoại vi | D36=Số đo / nhị phân | E36=Có; Không | F36=Bác sĩ/điều dưỡng nhập | G36=Model 1 – AI Diagnosis | H36=Đầu vào
+A37=36.0 | B37=frailty | C37=Frailty | D37=Định tính/điểm | E37=Theo thang đo được sử dụng tại cơ sở | F37=Bác sĩ/điều dưỡng nhập | G37=Model 1 – AI Diagnosis | H37=Đầu vào
+A38=38.0 | B38=chuc_nang_nhan_thuc | C38=Chức năng nhận thức | D38=Định tính/điểm | E38=Theo thang đo | F38=Bác sĩ/điều dưỡng nhập | G38=Model 1 – AI Diagnosis | H38=Đầu vào
+A39=39.0 | B39=tien_su_sang | C39=Tiền sử sảng | D39=Định tính/điểm | E39=Có; Không | F39=Bác sĩ/điều dưỡng nhập | G39=Model 1 – AI Diagnosis | H39=Đầu vào
+A40=40.0 | B40=nguy_co_te_nga | C40=Nguy cơ té ngã | D40=Định tính/điểm | E40=Theo công cụ đánh giá | F40=Bác sĩ/điều dưỡng nhập | G40=Model 1 – AI Diagnosis | H40=Đầu vào
+A41=41.0 | B41=tinh_trang_dinh_duong | C41=Tình trạng dinh dưỡng | D41=Định tính/điểm | E41=Theo công cụ đánh giá | F41=Bác sĩ/điều dưỡng nhập | G41=Model 1 – AI Diagnosis | H41=Đầu vào
+A42=42.0 | B42=sarcopenia | C42=Sarcopenia | D42=Định tính/điểm | E42=Có; Không; Chưa đánh giá | F42=Bác sĩ/điều dưỡng nhập | G42=Model 1 – AI Diagnosis | H42=Đầu vào
+A43=43.0 | B43=tu_su_dung_thuoc | C43=Khả năng tự sử dụng thuốc | D43=Định tính/điểm | E43=Tự sử dụng được; Cần hỗ trợ; Không tự sử dụng | F43=Bác sĩ/điều dưỡng nhập | G43=Model 1 – AI Diagnosis | H43=Đầu vào
+A44=45.0 | B44=benh_mach_vanh_nhoi_mau_co_tim | C44=Bệnh mạch vành/nhồi máu cơ tim | D44=Nhị phân | E44=Có; Không, HẸP NHƯ THẾ NÀO, CÓ CAN THIỆP GÌ?? (VĂN BẢN) | F44=HIS/EMR + bác sĩ xác nhận | G44=Model 1 – AI Diagnosis | H44=Đầu vào
+A45=46.0 | B45=dai_thao_duong | C45=Đái tháo đường | D45=Nhị phân | E45=Có; Không (Hba1c ???) | F45=HIS/EMR + bác sĩ xác nhận | G45=Model 1 – AI Diagnosis | H45=Đầu vào
+A46=47.0 | B46=beo_phi | C46=Béo phì | D46=Nhị phân | E46=Có; Không | F46=HIS/EMR + bác sĩ xác nhận | G46=Model 1 – AI Diagnosis | H46=Đầu vào
+A47=48.0 | B47=benh_than_man | C47=Bệnh thận mạn | D47=Nhị phân | E47=Có; Không (mức lọc cầu thận ?) | F47=HIS/EMR + bác sĩ xác nhận | G47=Model 1 – AI Diagnosis | H47=Đầu vào
+A48=49.0 | B48=tien_su_hoa_tri_thuoc_doc_tim | C48=Tiền sử hóa trị hoặc sử dụng thuốc độc với tim | D48=Nhị phân | E48=Có; Không | F48=HIS/EMR + bác sĩ xác nhận | G48=Model 1 – AI Diagnosis | H48=Đầu vào
+A49=50.0 | B49=tien_su_benh_co_tim_cau_truc | C49=Tiền sử bệnh cơ tim hoặc bệnh tim cấu trúc | D49=Nhị phân | E49=Có; Không | F49=HIS/EMR + bác sĩ xác nhận | G49=Model 1 – AI Diagnosis | H49=Đầu vào
+A50=52.0 | B50=tang_huyet_ap_nguyen_nhan | C50=Tăng huyết áp | D50=Nhị phân | E50=Có; Không; Chưa xác định | F50=HIS/EMR + bác sĩ | G50=Model 1 – AI Diagnosis | H50=Đầu vào
+A51=53.0 | B51=benh_van_tim | C51=Bệnh van tim | D51=Nhị phân | E51=Có; Không; Chưa xác định | F51=HIS/EMR + bác sĩ | G51=Model 1 – AI Diagnosis | H51=Đầu vào
+A52=54.0 | B52=rung_nhi_roi_loan_nhip | C52=Rung nhĩ hoặc rối loạn nhịp khác | D52=Nhị phân | E52=Có; Không; Chưa xác định | F52=HIS/EMR + bác sĩ | G52=Model 1 – AI Diagnosis | H52=Đầu vào
+A53=55.0 | B53=benh_co_tim | C53=Bệnh cơ tim | D53=Nhị phân | E53=Có; Không; Chưa xác định | F53=HIS/EMR + bác sĩ | G53=Model 1 – AI Diagnosis | H53=Đầu vào
+A54=56.0 | B54=amyloidosis_tim | C54=Amyloidosis tim | D54=Nhị phân | E54=Có; Không; Chưa xác định | F54=HIS/EMR + bác sĩ | G54=Model 1 – AI Diagnosis | H54=Đầu vào
+A55=57.0 | B55=viem_co_tim | C55=Viêm cơ tim | D55=Nhị phân | E55=Có; Không; Chưa xác định | F55=HIS/EMR + bác sĩ | G55=Model 1 – AI Diagnosis | H55=Đầu vào
+A56=58.0 | B56=thuoc_doc_chat | C56=Thuốc hoặc độc chất | D56=Nhị phân | E56=Có; Không; Chưa xác định | F56=HIS/EMR + bác sĩ | G56=Model 1 – AI Diagnosis | H56=Đầu vào
+A57=59.0 | B57=takotsubo | C57=Takotsubo | D57=Nhị phân | E57=Có; Không; Chưa xác định | F57=HIS/EMR + bác sĩ | G57=Model 1 – AI Diagnosis | H57=Đầu vào
+A58=60.0 | B58=benh_noi_tiet_chuyen_hoa | C58=Bệnh nội tiết–chuyển hóa | D58=Nhị phân | E58=Có; Không; Chưa xác định | F58=HIS/EMR + bác sĩ | G58=Model 1 – AI Diagnosis | H58=Đầu vào
+A59=61.0 | B59=suy_tim_cung_luong_cao | C59=tcung lượng cao | D59=Nhị phân | E59=Có; Không; Chưa xác định | F59=HIS/EMR + bác sĩ | G59=Model 1 – AI Diagnosis | H59=Đầu vào
+A60=64.0 | B60=copd | C60=COPD | D60=Nhị phân | E60=Có; Không | F60=HIS/EMR + bác sĩ | G60=Model 1 – AI Diagnosis | H60=Đầu vào
+A61=65.0 | B61=thieu_mau | C61=Thiếu máu | D61=Nhị phân | E61=Có; Không | F61=HIS/EMR + bác sĩ | G61=Model 1 – AI Diagnosis | H61=Đầu vào
+A62=66.0 | B62=benh_gan | C62=Bệnh gan | D62=Nhị phân | E62=Có; Không | F62=HIS/EMR + bác sĩ | G62=Model 1 – AI Diagnosis | H62=Đầu vào
+A63=67.0 | B63=roi_loan_tuyen_giap | C63=Rối loạn tuyến giáp | D63=Nhị phân | E63=Có; Không | F63=HIS/EMR + bác sĩ | G63=Model 1 – AI Diagnosis | H63=Đầu vào
+A64=68.0 | B64=sa_sut_tri_tue | C64=Sa sút trí tuệ | D64=Nhị phân | E64=Có; Không | F64=HIS/EMR + bác sĩ | G64=Model 1 – AI Diagnosis | H64=Đầu vào
+A65=69.0 | B65=tram_cam | C65=Trầm cảm | D65=Nhị phân | E65=Có; Không | F65=HIS/EMR + bác sĩ | G65=Model 1 – AI Diagnosis | H65=Đầu vào
+A66=70.0 | B66=benh_mach_mau_nao | C66=Bệnh mạch máu não | D66=Nhị phân | E66=Có; Không | F66=HIS/EMR + bác sĩ | G66=Model 1 – AI Diagnosis | H66=Đầu vào
+A67=71.0 | B67=ung_thu | C67=Ung thư | D67=Nhị phân | E67=Có; Không | F67=HIS/EMR + bác sĩ | G67=Model 1 – AI Diagnosis | H67=Đầu vào
+A68=72.0 | B68=danh_sach_thuoc | C68=Danh sách thuốc hiện tại | D68=Danh sách có cấu trúc | E68=Tên thuốc; hoạt chất; liều; đường dùng; tần suất; thời điểm | F68=HIS/EMR + bác sĩ | G68=Model 1 – AI Diagnosis | H68=Đầu vào
+A69=73.0 | B69=da_thuoc | C69=Tình trạng đa thuốc | D69=Số nguyên/phân loại | E69=Số thuốc đồng thời; có/không đa thuốc | F69=Hệ thống tính từ đơn thuốc | G69=Model 1 – AI Diagnosis | H69=Đầu vào
+A70=74.0 | B70=ecg_12_chuyen_dao | C70=ECG 12 chuyển đạo | D70=Kết quả/tệp | E70=Kết quả đọc ECG và/hoặc tệp ECG | F70=LIS/PACS/EMR | G70=Model 1 – AI Diagnosis | H70=Đầu vào
+A71=75.0 | B71=bnp_ntprobnp | C71=BNP/NT-proBNP | D71=Số thực | E71=Giá trị + đơn vị + thời điểm | F71=LIS/PACS/EMR | G71=Model 1 – AI Diagnosis | H71=Đầu vào
+A72=76.0 | B72=troponin | C72=Troponin | D72=Số thực | E72=Giá trị + đơn vị + thời điểm | F72=LIS/PACS/EMR | G72=Model 1 – AI Diagnosis | H72=Đầu vào
+A73=77.0 | B73=sieu_am_tim_ef | C73=Siêu âm tim và EF | D73=Số thực/tệp | E73=EF (%) + kết quả siêu âm + thời điểm | F73=LIS/PACS/EMR | G73=Model 1 – AI Diagnosis | H73=Đầu vào
+A74=78.0 | B74=xquang_tim_phoi | C74=X-quang tim phổi | D74=Kết quả/tệp | E74=Báo cáo hình ảnh và/hoặc tệp | F74=LIS/PACS/EMR | G74=Model 1 – AI Diagnosis | H74=Đầu vào
+A75=79.0 | B75=creatinin_egfr | C75=Creatinin/eGFR | D75=Số thực | E75=Giá trị + đơn vị + thời điểm | F75=LIS/PACS/EMR | G75=Model 1 – AI Diagnosis | H75=Đầu vào
+A76=80.0 | B76=dien_giai | C76=Điện giải đồ | D76=Số thực/cấu trúc | E76=Na; K; các điện giải khác + đơn vị + thời điểm | F76=LIS/PACS/EMR | G76=Model 1 – AI Diagnosis | H76=Đầu vào
+A77=81.0 | B77=thay_doi_trieu_chung | C77=Thay đổi triệu chứng | D77=Định tính | E77=Cải thiện; Không đổi; Nặng lên | F77=HIS/EMR + bác sĩ | G77=Model 1 – AI Diagnosis | H77=Đầu vào
+A78=82.0 | B78=thay_doi_can_nang | C78=Thay đổi cân nặng | D78=Số thực | E78=kg + khoảng thời gian | F78=HIS/EMR + bác sĩ | G78=Model 1 – AI Diagnosis | H78=Đầu vào
+A79=83.0 | B79=thay_doi_nyha | C79=Thay đổi NYHA | D79=Định tính | E79=I; II; III; IV | F79=HIS/EMR + bác sĩ | G79=Model 1 – AI Diagnosis | H79=Đầu vào
+A80=84.0 | B80=thay_doi_bnp_ntprobnp | C80=Thay đổi BNP/NT-proBNP và EF | D80=Số thực | E80=Giá trị hiện tại/trước đây + thời điểm | F80=HIS/EMR + bác sĩ | G80=Model 1 – AI Diagnosis | H80=Đầu vào
+A81=85.0 | B81=so_lan_cap_cuu_nhap_vien | C81=Số lần cấp cứu/nhập viện | D81=Số nguyên | E81=Số lần + khoảng thời gian | F81=HIS/EMR + bác sĩ | G81=Model 1 – AI Diagnosis | H81=Đầu vào
+A82=86.0 | B82=nhu_cau_tang_lieu_loi_tieu | C82=Nhu cầu tăng liều lợi tiểu | D82=Nhị phân | E82=Có; Không | F82=HIS/EMR + bác sĩ | G82=Model 1 – AI Diagnosis | H82=Đầu vào
+A83=87.0 | B83=nguoi_cham_soc | C83=Người chăm sóc | D83=Định tính | E83=Có/Không; quan hệ nếu cần | F83=Bác sĩ/điều dưỡng/phỏng vấn | G83=Model 1 – AI Diagnosis | H83=Đầu vào
+A84=88.0 | B84=kha_nang_chi_tra | C84=Khả năng chi trả | D84=Định tính | E84=Đủ; Hạn chế; Không đủ | F84=Bác sĩ/điều dưỡng/phỏng vấn | G84=Model 1 – AI Diagnosis | H84=Đầu vào
+A85=89.0 | B85=kha_nang_tai_kham | C85=Khả năng tái khám | D85=Định tính | E85=Có; Hạn chế; Không | F85=Bác sĩ/điều dưỡng/phỏng vấn | G85=Model 1 – AI Diagnosis | H85=Đầu vào
+A86=90.0 | B86=kha_nang_mua_su_dung_thuoc | C86=Khả năng mua và sử dụng thuốc | D86=Định tính | E86=Tốt; Hạn chế; Không | F86=Bác sĩ/điều dưỡng/phỏng vấn | G86=Model 1 – AI Diagnosis | H86=Đầu vào
+A87=91.0 | B87=khoang_cach_co_so_y_te | C87=Khoảng cách đến cơ sở y tế | D87=Số thực/định tính | E87=km hoặc gần/trung bình/xa | F87=Bác sĩ/điều dưỡng/phỏng vấn | G87=Model 1 – AI Diagnosis | H87=Đầu vào
+A88=92.0 | B88=ho_tro_gia_dinh | C88=Mức độ hỗ trợ của gia đình | D88=Định tính | E88=Tốt; Trung bình; Ít/Không | F88=Bác sĩ/điều dưỡng/phỏng vấn | G88=Model 1 – AI Diagnosis | H88=Đầu vào
+A89=93.0 | B89=xac_suat_suy_tim | C89=Ước tính khả năng mắc suy tim | D89=Phân loại/xác suất | E89=Không phù hợp; Có nguy cơ – Stage A; Pre-HF – Stage B; Nghi ngờ suy tim; Suy tim có triệu chứng – Stage C; Suy tim tiến triển – Stage D; Chưa đủ dữ liệu để kết luận | F89=AI-CDSS | G89=Model 1 – AI Diagnosis | H89=Đầu ra
+A90=94.0 | B90=kieu_hinh_ef | C90=Phân loại kiểu hình | D90=Một lựa chọn | E90=Suy tim với EF giảm; Suy tim với EF bảo tồn; Suy tim với EF cải thiện; Chưa phân loại do thiếu EF | F90=AI-CDSS | G90=Model 1 – AI Diagnosis | H90=Đầu ra
+A91=95.0 | B91=benh_canh_suy_tim | C91=Phân loại bệnh cảnh | D91=Một lựa chọn | E91=Suy tim mới khởi phát; Suy tim cấp hoặc mạn tính; Worsening HF; Decompensated HF; Suy tim cải thiện/thuyên giảm; Suy tim tiến triển/kháng trị | F91=AI-CDSS | G91=Model 1 – AI Diagnosis | H91=Đầu ra
+A92=96.0 | B92=xep_hang_nguyen_nhan | C92=Xếp hạng nguyên nhân suy tim có khả năng nhất | D92=Xếp hạng | E92=Danh sách nguyên nhân theo thứ tự ưu tiên | F92=AI-CDSS | G92=Model 1 – AI Diagnosis | H92=Đầu ra
+A93=97.0 | B93=canh_bao_gia_suy_tim | C93=Cảnh báo khả năng mắc bệnh giả suy tim | D93=Đa lựa chọn | E93=Quá tải dịch do bệnh thận; COPD/bệnh phổi khác; Thiếu máu; Béo phì; Giảm thể lực; Suy dinh dưỡng/sarcopenia; Bệnh tuyến giáp | F93=AI-CDSS | G93=Model 1 – AI Diagnosis | H93=Đầu ra
+A94=98.0 | B94=frailty_dung_nap_dieu_tri | C94=Phân loại frailty và khả năng dung nạp điều trị | D94=Phân loại | E94=Kết quả đánh giá | F94=AI-CDSS | G94=Model 1 – AI Diagnosis | H94=Đầu ra
+A95=99.0 | B95=du_bao_nhap_vien_tai_nhap_vien | C95=Dự báo nguy cơ nhập viện/tái nhập viện | D95=Xác suất/phân loại | E95=Nguy cơ hoặc xác suất | F95=AI-CDSS | G95=Model 1 – AI Diagnosis | H95=Đầu ra
+A96=100.0 | B96=du_bao_tu_vong | C96=Dự báo nguy cơ tử vong | D96=Xác suất/phân loại | E96=Nguy cơ hoặc xác suất | F96=AI-CDSS | G96=Model 1 – AI Diagnosis | H96=Đầu ra
+A97=101.0 | B97=du_bao_te_nga | C97=Dự báo nguy cơ té ngã | D97=Xác suất/phân loại | E97=Nguy cơ hoặc xác suất | F97=AI-CDSS | G97=Model 1 – AI Diagnosis | H97=Đầu ra
+A98=102.0 | B98=du_bao_sang | C98=Dự báo nguy cơ sảng | D98=Xác suất/phân loại | E98=Nguy cơ hoặc xác suất | F98=AI-CDSS | G98=Model 1 – AI Diagnosis | H98=Đầu ra
+A99=103.0 | B99=du_bao_suy_giam_chuc_nang | C99=Dự báo nguy cơ suy giảm chức năng | D99=Xác suất/phân loại | E99=Nguy cơ hoặc xác suất | F99=AI-CDSS | G99=Model 1 – AI Diagnosis | H99=Đầu ra
+A100=104.0 | B100=du_bao_mat_tu_cham_soc | C100=Dự báo nguy cơ mất khả năng tự chăm sóc | D100=Xác suất/phân loại | E100=Nguy cơ hoặc xác suất | F100=AI-CDSS | G100=Model 1 – AI Diagnosis | H100=Đầu ra
+A101=105.0 | B101=canh_bao_cap_cuu | C101=Cảnh báo cấp cứu | D101=Đa lựa chọn | E101=Phù phổi cấp; Sốc tim; Tụt huyết áp; Giảm SpO₂; Rối loạn nhịp nguy hiểm; Hội chứng vành cấp; Thiểu niệu hoặc giảm tưới máu | F101=AI-CDSS | G101=Model 1 – AI Diagnosis | H101=Đầu ra
+A102=106.0 | B102=giai_doan_suy_tim_ai | C102=Giai đoạn suy tim từ AI Diagnosis | D102=Kết quả AI | E102=Stage A–D | F102=AI Diagnosis | G102=Model 2 – AI Lab/Test | H102=Đầu vào
+A103=107.0 | B103=kieu_hinh_nghi_ngo_ai | C103=Kiểu hình nghi ngờ | D103=Kết quả AI | E103=EF giảm; EF bảo tồn; EF cải thiện; Chưa phân loại | F103=AI Diagnosis | G103=Model 2 – AI Lab/Test | H103=Đầu vào
+A104=108.0 | B104=benh_canh_ai | C104=Bệnh cảnh | D104=Kết quả AI | E104=Cấp; Mạn; Worsening; Decompensated | F104=AI Diagnosis | G104=Model 2 – AI Lab/Test | H104=Đầu vào
+A105=109.0 | B105=nguyen_nhan_nghi_ngo_ai | C105=Nguyên nhân nghi ngờ | D105=Kết quả AI | E105=Danh sách nguyên nhân | F105=AI Diagnosis | G105=Model 2 – AI Lab/Test | H105=Đầu vào
+A106=110.0 | B106=benh_gia_suy_tim_can_loai_tru | C106=Bệnh giả suy tim cần loại trừ | D106=Kết quả AI | E106=Danh sách | F106=AI Diagnosis | G106=Model 2 – AI Lab/Test | H106=Đầu vào
+A107=111.0 | B107=trieu_chung_dau_hieu | C107=Triệu chứng và dấu hiệu lâm sàng | D107=Thông tin lâm sàng/định tính | E107=Theo hồ sơ và đánh giá thực tế | F107=HIS/EMR + bác sĩ | G107=Model 2 – AI Lab/Test | H107=Đầu vào
+A108=112.0 | B108=frailty_hop_tac_xet_nghiem | C108=Frailty, nhận thức và khả năng hợp tác thực hiện xét nghiệm | D108=Thông tin lâm sàng/định tính | E108=Theo hồ sơ và đánh giá thực tế | F108=HIS/EMR + bác sĩ | G108=Model 2 – AI Lab/Test | H108=Đầu vào
+A109=113.0 | B109=xet_nghiem_da_co | C109=Kết quả xét nghiệm đã có và thời điểm thực hiện | D109=Thông tin lâm sàng/định tính | E109=Theo hồ sơ và đánh giá thực tế | F109=HIS/EMR + bác sĩ | G109=Model 2 – AI Lab/Test | H109=Đầu vào
+A110=114.0 | B110=chuc_nang_than_gan_dien_giai | C110=Chức năng thận, gan và tình trạng điện giải | D110=Thông tin lâm sàng/định tính | E110=Theo hồ sơ và đánh giá thực tế | F110=HIS/EMR + bác sĩ | G110=Model 2 – AI Lab/Test | H110=Đầu vào
+A111=115.0 | B111=benh_dong_mac_lab | C111=Bệnh đồng mắc | D111=Thông tin lâm sàng/định tính | E111=Theo hồ sơ và đánh giá thực tế | F111=HIS/EMR + bác sĩ | G111=Model 2 – AI Lab/Test | H111=Đầu vào
+A112=116.0 | B112=thuoc_dang_su_dung_lab | C112=Thuốc đang sử dụng | D112=Thông tin lâm sàng/định tính | E112=Theo hồ sơ và đánh giá thực tế | F112=HIS/EMR + bác sĩ | G112=Model 2 – AI Lab/Test | H112=Đầu vào
+A113=117.0 | B113=di_ung_thuoc_can_quang | C113=Dị ứng thuốc cản quang | D113=Thông tin lâm sàng/định tính | E113=Theo hồ sơ và đánh giá thực tế | F113=HIS/EMR + bác sĩ | G113=Model 2 – AI Lab/Test | H113=Đầu vào
+A114=118.0 | B114=thiet_bi_cay_ghep | C114=Thiết bị cấy ghép và chống chỉ định MRI | D114=Thông tin lâm sàng/định tính | E114=Theo hồ sơ và đánh giá thực tế | F114=HIS/EMR + bác sĩ | G114=Model 2 – AI Lab/Test | H114=Đầu vào
+A115=119.0 | B115=kha_nang_gang_suc_tham_do | C115=Khả năng chịu đựng nghiệm pháp gắng sức hoặc thăm dò xâm lấn | D115=Thông tin lâm sàng/định tính | E115=Theo hồ sơ và đánh giá thực tế | F115=HIS/EMR + bác sĩ | G115=Model 2 – AI Lab/Test | H115=Đầu vào
+A116=120.0 | B116=muc_tieu_kha_nang_xet_nghiem | C116=Mục tiêu điều trị, khả năng chi trả và khả năng thực hiện xét nghiệm | D116=Thông tin lâm sàng/định tính | E116=Theo hồ sơ và đánh giá thực tế | F116=HIS/EMR + bác sĩ | G116=Model 2 – AI Lab/Test | H116=Đầu vào
+A117=121.0 | B117=goi_y_bnp_ntprobnp | C117=BNP hoặc NT-proBNP | D117=Khuyến nghị xét nghiệm | E117=Đề xuất/Không đề xuất ???? | F117=AI Lab/Test | G117=Model 2 – AI Lab/Test | H117=Đầu ra
+A118=122.0 | B118=goi_y_ecg | C118=ECG 12 chuyển đạo | D118=Khuyến nghị xét nghiệm | E118=Đề xuất/Không đề xuất | F118=AI Lab/Test | G118=Model 2 – AI Lab/Test | H118=Đầu ra
+A119=123.0 | B119=goi_y_sieu_am_tim | C119=Siêu âm tim | D119=Khuyến nghị xét nghiệm | E119=Đề xuất/Không đề xuất | F119=AI Lab/Test | G119=Model 2 – AI Lab/Test | H119=Đầu ra
+A120=124.0 | B120=goi_y_xquang_tim_phoi | C120=X-quang tim phổi | D120=Khuyến nghị xét nghiệm | E120=Đề xuất/Không đề xuất | F120=AI Lab/Test | G120=Model 2 – AI Lab/Test | H120=Đầu ra
+A121=125.0 | B121=goi_y_cong_thuc_mau | C121=Công thức máu | D121=Khuyến nghị xét nghiệm | E121=Đề xuất/Không đề xuất | F121=AI Lab/Test | G121=Model 2 – AI Lab/Test | H121=Đầu ra
+A122=126.0 | B122=goi_y_ure_creatinin_egfr | C122=Urê, creatinin, eGFR | D122=Khuyến nghị xét nghiệm | E122=Đề xuất/Không đề xuất | F122=AI Lab/Test | G122=Model 2 – AI Lab/Test | H122=Đầu ra
+A123=127.0 | B123=goi_y_kali_natri | C123=Kali, natri | D123=Khuyến nghị xét nghiệm | E123=Đề xuất/Không đề xuất | F123=AI Lab/Test | G123=Model 2 – AI Lab/Test | H123=Đầu ra
+A124=128.0 | B124=goi_y_chuc_nang_gan | C124=Chức năng gan | D124=Khuyến nghị xét nghiệm | E124=Đề xuất/Không đề xuất | F124=AI Lab/Test | G124=Model 2 – AI Lab/Test | H124=Đầu ra
+A125=129.0 | B125=goi_y_duong_huyet_hba1c | C125=Đường huyết/HbA1c | D125=Khuyến nghị xét nghiệm | E125=Đề xuất/Không đề xuất | F125=AI Lab/Test | G125=Model 2 – AI Lab/Test | H125=Đầu ra
+A126=130.0 | B126=goi_y_tsh | C126=TSH | D126=Khuyến nghị xét nghiệm | E126=Đề xuất/Không đề xuất | F126=AI Lab/Test | G126=Model 2 – AI Lab/Test | H126=Đầu ra
+A127=131.0 | B127=goi_y_ferritin_tsat | C127=Ferritin và TSAT | D127=Khuyến nghị xét nghiệm | E127=Đề xuất/Không đề xuất | F127=AI Lab/Test | G127=Model 2 – AI Lab/Test | H127=Đầu ra
+A128=132.0 | B128=goi_y_uacr | C128=UACR | D128=Khuyến nghị xét nghiệm | E128=Đề xuất/Không đề xuất | F128=AI Lab/Test | G128=Model 2 – AI Lab/Test | H128=Đầu ra
+A129=133.0 | B129=goi_y_danh_gia_mach_vanh | C129=Đánh giá bệnh mạch vành | D129=Khuyến nghị xét nghiệm | E129=Đề xuất/Không đề xuất | F129=AI Lab/Test | G129=Model 2 – AI Lab/Test | H129=Đầu ra
+A130=134.0 | B130=goi_y_doppler_van_tim | C130=Siêu âm Doppler bệnh van tim | D130=Khuyến nghị xét nghiệm | E130=Đề xuất/Không đề xuất | F130=AI Lab/Test | G130=Model 2 – AI Lab/Test | H130=Đầu ra
+A131=135.0 | B131=goi_y_holter_ecg | C131=Holter ECG | D131=Khuyến nghị xét nghiệm | E131=Đề xuất/Không đề xuất | F131=AI Lab/Test | G131=Model 2 – AI Lab/Test | H131=Đầu ra
+A132=136.0 | B132=goi_y_mri_tim | C132=MRI tim | D132=Khuyến nghị xét nghiệm | E132=Đề xuất/Không đề xuất | F132=AI Lab/Test | G132=Model 2 – AI Lab/Test | H132=Đầu ra
+A133=137.0 | B133=goi_y_xet_nghiem_amyloidosis | C133=Xét nghiệm amyloidosis | D133=Khuyến nghị xét nghiệm | E133=Đề xuất/Không đề xuất | F133=AI Lab/Test | G133=Model 2 – AI Lab/Test | H133=Đầu ra
+A134=138.0 | B134=goi_y_danh_gia_benh_co_tim | C134=Đánh giá bệnh cơ tim | D134=Khuyến nghị xét nghiệm | E134=Đề xuất/Không đề xuất | F134=AI Lab/Test | G134=Model 2 – AI Lab/Test | H134=Đầu ra
+A135=139.0 | B135=goi_y_suy_tim_cung_luong_cao | C135=Xét nghiệm nguyên nhân suy tim cung lượng cao | D135=Khuyến nghị xét nghiệm | E135=Đề xuất/Không đề xuất | F135=AI Lab/Test | G135=Model 2 – AI Lab/Test | H135=Đầu ra
+A136=140.0 | B136=goi_y_danh_gia_benh_than | C136=Đánh giá bệnh thận | D136=Khuyến nghị xét nghiệm | E136=Đề xuất/Không đề xuất | F136=AI Lab/Test | G136=Model 2 – AI Lab/Test | H136=Đầu ra
+A137=141.0 | B137=goi_y_danh_gia_benh_phoi | C137=Đánh giá bệnh phổi | D137=Khuyến nghị xét nghiệm | E137=Đề xuất/Không đề xuất | F137=AI Lab/Test | G137=Model 2 – AI Lab/Test | H137=Đầu ra
+A138=142.0 | B138=goi_y_danh_gia_thieu_mau | C138=Đánh giá thiếu máu | D138=Khuyến nghị xét nghiệm | E138=Đề xuất/Không đề xuất | F138=AI Lab/Test | G138=Model 2 – AI Lab/Test | H138=Đầu ra
+A139=143.0 | B139=goi_y_dinh_duong | C139=Đánh giá suy dinh dưỡng | D139=Khuyến nghị xét nghiệm | E139=Đề xuất/Không đề xuất | F139=AI Lab/Test | G139=Model 2 – AI Lab/Test | H139=Đầu ra
+A140=144.0 | B140=goi_y_tuyen_giap | C140=Đánh giá tuyến giáp | D140=Khuyến nghị xét nghiệm | E140=Đề xuất/Không đề xuất | F140=AI Lab/Test | G140=Model 2 – AI Lab/Test | H140=Đầu ra
+A141=145.0 | B141=goi_y_gang_suc_tham_do_huyet_dong | C141=Nghiệm pháp gắng sức hoặc thăm dò huyết động khi cần | D141=Khuyến nghị xét nghiệm | E141=Đề xuất/Không đề xuất | F141=AI Lab/Test | G141=Model 2 – AI Lab/Test | H141=Đầu ra
+A142=146.0 | B142=phan_loai_ket_qua_xet_nghiem | C142=Phân loại kết quả | D142=Một lựa chọn | E142=Phù hợp với suy tim; Chưa đủ bằng chứng; Nghi ngờ bệnh giả suy tim; Cần xét nghiệm bổ sung; Cần hội chẩn chuyên khoa | F142=AI Lab/Test | G142=Model 2 – AI Lab/Test | H142=Đầu ra
+A143=147.0 | B143=muc_uu_tien_xet_nghiem | C143=Xếp mức ưu tiên | D143=Một lựa chọn | E143=Cấp cứu; Trong 24 giờ; Trong đợt khám hiện tại; Theo dõi định kỳ | F143=AI Lab/Test | G143=Model 2 – AI Lab/Test | H143=Đầu ra
+A144=148.0 | B144=danh_gia_loi_ich_nguy_co_xet_nghiem | C144=Đánh giá lợi ích–nguy cơ của xét nghiệm | D144=Định tính | E144=Đặc biệt ở người frailty hoặc nhiều bệnh đồng mắc | F144=AI Lab/Test | G144=Model 2 – AI Lab/Test | H144=Đầu ra
+A145=149.0 | B145=canh_bao_khong_chi_dinh_xam_lan_theo_tuoi | C145=Cảnh báo chỉ định xét nghiệm xâm lấn | D145=Cảnh báo | E145=Không đề xuất chỉ dựa trên tuổi; căn cứ lợi ích, frailty, mục tiêu điều trị và mong muốn người bệnh | F145=AI Lab/Test | G145=Model 2 – AI Lab/Test | H145=Đầu ra
+A146=150.0 | B146=stage_suy_tim | C146=Giai đoạn suy tim A–D | D146=Định tính/số đo/cấu trúc | E146=A; B; C; D | F146=HIS/EMR + bác sĩ | G146=Model 3 – AI Treatment | H146=Đầu vào
+A147=151.0 | B147=ef_treatment | C147=Kiểu hình EF | D147=Định tính/số đo/cấu trúc | E147=EF giảm; EF bảo tồn; EF cải thiện | F147=HIS/EMR + bác sĩ | G147=Model 3 – AI Treatment | H147=Đầu vào
+A148=152.0 | B148=nguyen_nhan_treatment | C148=Nguyên nhân suy tim | D148=Định tính/số đo/cấu trúc | E148=Danh sách nguyên nhân | F148=HIS/EMR + bác sĩ | G148=Model 3 – AI Treatment | H148=Đầu vào
+A149=153.0 | B149=nyha | C149=NYHA | D149=Định tính/số đo/cấu trúc | E149=I; II; III; IV | F149=HIS/EMR + bác sĩ | G149=Model 3 – AI Treatment | H149=Đầu vào
+A150=154.0 | B150=worsening_decompensated | C150=Tình trạng worsening hoặc decompensated | D150=Định tính/số đo/cấu trúc | E150=Có/Không; loại | F150=HIS/EMR + bác sĩ | G150=Model 3 – AI Treatment | H150=Đầu vào
+A151=155.0 | B151=sung_huyet_tuoi_mau | C151=Dấu hiệu sung huyết và tưới máu | D151=Định tính/số đo/cấu trúc | E151=Mô tả/định tính | F151=HIS/EMR + bác sĩ | G151=Model 3 – AI Treatment | H151=Đầu vào
+A152=156.0 | B152=ha_treatment | C152=Huyết áp | D152=Định tính/số đo/cấu trúc | E152=mmHg | F152=HIS/EMR + bác sĩ | G152=Model 3 – AI Treatment | H152=Đầu vào
+A153=157.0 | B153=mach_treatment | C153=Mạch | D153=Định tính/số đo/cấu trúc | E153=lần/phút | F153=HIS/EMR + bác sĩ | G153=Model 3 – AI Treatment | H153=Đầu vào
+A154=158.0 | B154=spo2_treatment | C154=SpO₂ | D154=Định tính/số đo/cấu trúc | E154=% | F154=HIS/EMR + bác sĩ | G154=Model 3 – AI Treatment | H154=Đầu vào
+A155=159.0 | B155=ef_hien_tai | C155=EF hiện tại và EF trước đây | D155=Định tính/số đo/cấu trúc | E155=% + thời điểm | F155=HIS/EMR + bác sĩ | G155=Model 3 – AI Treatment | H155=Đầu vào
+A156=160.0 | B156=bnp_treatment | C156=BNP/NT-proBNP | D156=Định tính/số đo/cấu trúc | E156=Giá trị + đơn vị + thời điểm | F156=HIS/EMR + bác sĩ | G156=Model 3 – AI Treatment | H156=Đầu vào
+A157=161.0 | B157=creatinin_egfr_treatment | C157=Creatinin/eGFR | D157=Định tính/số đo/cấu trúc | E157=Giá trị + đơn vị + thời điểm | F157=HIS/EMR + bác sĩ | G157=Model 3 – AI Treatment | H157=Đầu vào
+A158=162.0 | B158=kali_natri_gan | C158=Kali, natri và chức năng gan | D158=Định tính/số đo/cấu trúc | E158=Giá trị + đơn vị | F158=HIS/EMR + bác sĩ | G158=Model 3 – AI Treatment | H158=Đầu vào
+A159=163.0 | B159=thuoc_lieu_tuan_thu | C159=Thuốc đang sử dụng, liều và mức độ tuân thủ | D159=Định tính/số đo/cấu trúc | E159=Danh sách có cấu trúc | F159=HIS/EMR + bác sĩ | G159=Model 3 – AI Treatment | H159=Đầu vào
+A160=164.0 | B160=khong_dung_nap_thuoc | C160=Tiền sử không dung nạp thuốc | D160=Định tính/số đo/cấu trúc | E160=Danh sách/mô tả | F160=HIS/EMR + bác sĩ | G160=Model 3 – AI Treatment | H160=Đầu vào
+A161=165.0 | B161=benh_dong_mac_treatment | C161=Bệnh đồng mắc | D161=Định tính/số đo/cấu trúc | E161=Danh sách | F161=HIS/EMR + bác sĩ | G161=Model 3 – AI Treatment | H161=Đầu vào
+A162=166.0 | B162=frailty_treatment | C162=Frailty | D162=Định tính/số đo/cấu trúc | E162=Điểm/phân loại | F162=HIS/EMR + bác sĩ | G162=Model 3 – AI Treatment | H162=Đầu vào
+A163=167.0 | B163=nhan_thuc_treatment | C163=Chức năng nhận thức | D163=Định tính/số đo/cấu trúc | E163=Điểm/phân loại | F163=HIS/EMR + bác sĩ | G163=Model 3 – AI Treatment | H163=Đầu vào
+A164=168.0 | B164=adl_iadl_treatment | C164=ADL/IADL | D164=Định tính/số đo/cấu trúc | E164=Điểm/phân loại | F164=HIS/EMR + bác sĩ | G164=Model 3 – AI Treatment | H164=Đầu vào
+A165=169.0 | B165=nguy_co_te_nga_hha | C165=Nguy cơ té ngã và hạ huyết áp tư thế | D165=Định tính/số đo/cấu trúc | E165=Phân loại/điểm | F165=HIS/EMR + bác sĩ | G165=Model 3 – AI Treatment | H165=Đầu vào
+A166=170.0 | B166=dinh_duong_sarcopenia | C166=Tình trạng dinh dưỡng và sarcopenia | D166=Định tính/số đo/cấu trúc | E166=Phân loại/điểm | F166=HIS/EMR + bác sĩ | G166=Model 3 – AI Treatment | H166=Đầu vào
+A167=171.0 | B167=tu_quan_ly_thuoc | C167=Khả năng tự quản lý thuốc hoặc hỗ trợ người chăm sóc | D167=Định tính/số đo/cấu trúc | E167=Định tính | F167=HIS/EMR + bác sĩ | G167=Model 3 – AI Treatment | H167=Đầu vào
+A168=172.0 | B168=muc_tieu_dieu_tri | C168=Mục tiêu điều trị | D168=Định tính/số đo/cấu trúc | E168=Kéo dài thời gian sống; Giảm nhập viện; Giảm triệu chứng; Duy trì chức năng; Nâng cao chất lượng sống; Chăm sóc giảm nhẹ | F168=HIS/EMR + bác sĩ | G168=Model 3 – AI Treatment | H168=Đầu vào
+A169=173.0 | B169=dieu_tri_stage_a | C169=Điều trị Stage A | D169=Khuyến nghị | E169=Kiểm soát THA, ĐTĐ, béo phì, bệnh mạch vành, bệnh thận mạn; xem xét SGLT2i/GLP-1RA/finerenone khi đúng chỉ định; dinh dưỡng, vận động và phòng ngừa suy giảm chức năng | F169=AI Treatment + bác sĩ xác nhận | G169=Model 3 – AI Treatment | H169=Đầu ra
+A170=174.0 | B170=dieu_tri_stage_b | C170=Điều trị Stage B | D170=Khuyến nghị | E170=Điều trị nguyên nhân/bệnh tim cấu trúc; xem xét thuốc tác động hệ renin–angiotensin và chẹn beta khi có chỉ định; theo dõi EF, biomarker, triệu chứng và chức năng | F170=AI Treatment + bác sĩ xác nhận | G170=Model 3 – AI Treatment | H170=Đầu ra
+A171=175.0 | B171=dieu_tri_stage_c | C171=Điều trị Stage C | D171=Khuyến nghị | E171=Lựa chọn thuốc theo EF; EF giảm: đánh giá ARNI/ACEI/ARB, chẹn beta, MRA, SGLT2i; lợi tiểu khi sung huyết; điều trị bệnh đồng mắc/nguyên nhân; đánh giá ICD/CRT/van/tái thông | F171=AI Treatment + bác sĩ xác nhận | G171=Model 3 – AI Treatment | H171=Đầu ra
+A172=176.0 | B172=ca_the_hoa_nguoi_cao_tuoi | C172=Cá thể hóa theo người cao tuổi | D172=Khuyến nghị | E172=Liều khởi đầu phù hợp; tăng liều từng bước; không giảm/từ chối chỉ dựa tuổi; điều chỉnh eGFR/HA/nhịp tim/frailty; đơn giản hóa phác đồ; phối hợp người chăm sóc | F172=AI Treatment + bác sĩ xác nhận | G172=Model 3 – AI Treatment | H172=Đầu ra
+A173=177.0 | B173=xu_tri_worsening_hf | C173=Xử trí Worsening HF | D173=Khuyến nghị | E173=Xác định nguyên nhân; điều chỉnh ngoại trú khi an toàn; cảnh báo khám khẩn khi cần | F173=AI Treatment + bác sĩ xác nhận | G173=Model 3 – AI Treatment | H173=Đầu ra
+A174=178.0 | B174=xu_tri_decompensated_hf | C174=Xử trí Decompensated HF | D174=Khuyến nghị | E174=Tăng cường lợi tiểu; đánh giá IV; hỗ trợ huyết động/lọc máu/hỗ trợ tuần hoàn; cảnh báo nhập viện/chăm sóc tích cực | F174=AI Treatment + bác sĩ xác nhận | G174=Model 3 – AI Treatment | H174=Đầu ra
+A175=179.0 | B175=dieu_tri_stage_d | C175=Điều trị Stage D | D175=Khuyến nghị | E175=Hội chẩn chuyên khoa; đánh giá can thiệp nâng cao; chăm sóc giảm nhẹ khi phù hợp; thảo luận mục tiêu với người bệnh/gia đình | F175=AI Treatment + bác sĩ xác nhận | G175=Model 3 – AI Treatment | H175=Đầu ra
+A176=180.0 | B176=ke_hoach_theo_doi | C176=Kế hoạch theo dõi | D176=Khuyến nghị | E176=Huyết áp tư thế; cân nặng; triệu chứng sung huyết; chức năng thận/điện giải; frailty/nhận thức/ADL-IADL; nguy cơ té ngã; tuân thủ | F176=AI Treatment + bác sĩ xác nhận | G176=Model 3 – AI Treatment | H176=Đầu ra
+A177=181.0 | B177=don_thuoc_moi | C177=Đơn thuốc mới và toàn bộ thuốc đang sử dụng | D177=Định tính/số đo/cấu trúc | E177=Danh sách có cấu trúc | F177=HIS/EMR + bác sĩ/điều dưỡng | G177=Model 4 – AI MedSafety | H177=Đầu vào
+A178=182.0 | B178=thuoc_otc_tpcn_yhct | C178=Thuốc không kê đơn, thực phẩm chức năng và thuốc y học cổ truyền | D178=Định tính/số đo/cấu trúc | E178=Danh sách | F178=HIS/EMR + bác sĩ/điều dưỡng | G178=Model 4 – AI MedSafety | H178=Đầu vào
+A179=183.0 | B179=so_luong_thuoc_dong_thoi | C179=Số lượng thuốc sử dụng đồng thời | D179=Định tính/số đo/cấu trúc | E179=Số nguyên | F179=HIS/EMR + bác sĩ/điều dưỡng | G179=Model 4 – AI MedSafety | H179=Đầu vào
+A180=184.0 | B180=di_ung_phan_ung_co_hai | C180=Dị ứng và phản ứng có hại | D180=Định tính/số đo/cấu trúc | E180=Danh sách/cờ cảnh báo | F180=HIS/EMR + bác sĩ/điều dưỡng | G180=Model 4 – AI MedSafety | H180=Đầu vào
+A181=185.0 | B181=creatinin_egfr_medsafety | C181=Creatinin/eGFR | D181=Định tính/số đo/cấu trúc | E181=Số thực | F181=HIS/EMR + bác sĩ/điều dưỡng | G181=Model 4 – AI MedSafety | H181=Đầu vào
+A182=186.0 | B182=kali_natri_dien_giai_medsafety | C182=Kali, natri và các điện giải khác | D182=Định tính/số đo/cấu trúc | E182=Số thực/cấu trúc | F182=HIS/EMR + bác sĩ/điều dưỡng | G182=Model 4 – AI MedSafety | H182=Đầu vào
+A183=187.0 | B183=chuc_nang_gan_medsafety | C183=Chức năng gan | D183=Định tính/số đo/cấu trúc | E183=Số thực/phân loại | F183=HIS/EMR + bác sĩ/điều dưỡng | G183=Model 4 – AI MedSafety | H183=Đầu vào
+A184=188.0 | B184=ha_nam_ngoi_dung | C184=Huyết áp khi nằm/ngồi và khi đứng | D184=Định tính/số đo/cấu trúc | E184=mmHg | F184=HIS/EMR + bác sĩ/điều dưỡng | G184=Model 4 – AI MedSafety | H184=Đầu vào
+A185=189.0 | B185=nhip_tim_ecg | C185=Nhịp tim và ECG | D185=Định tính/số đo/cấu trúc | E185=Số đo + kết quả | F185=HIS/EMR + bác sĩ/điều dưỡng | G185=Model 4 – AI MedSafety | H185=Đầu vào
+A186=190.0 | B186=frailty_medsafety | C186=Frailty | D186=Định tính/số đo/cấu trúc | E186=Điểm/phân loại | F186=HIS/EMR + bác sĩ/điều dưỡng | G186=Model 4 – AI MedSafety | H186=Đầu vào
+A187=191.0 | B187=nhan_thuc_tien_su_sang | C187=Nhận thức và tiền sử sảng | D187=Định tính/số đo/cấu trúc | E187=Điểm/phân loại | F187=HIS/EMR + bác sĩ/điều dưỡng | G187=Model 4 – AI MedSafety | H187=Đầu vào
+A188=192.0 | B188=tien_su_te_nga_ngat | C188=Tiền sử té ngã hoặc ngất | D188=Định tính/số đo/cấu trúc | E188=Có; Không | F188=HIS/EMR + bác sĩ/điều dưỡng | G188=Model 4 – AI MedSafety | H188=Đầu vào
+A189=193.0 | B189=kha_nang_nuot_tu_dung_thuoc | C189=Khả năng nuốt và tự sử dụng thuốc | D189=Định tính/số đo/cấu trúc | E189=Định tính | F189=HIS/EMR + bác sĩ/điều dưỡng | G189=Model 4 – AI MedSafety | H189=Đầu vào
+A190=194.0 | B190=dinh_duong_can_nang_sarcopenia | C190=Tình trạng dinh dưỡng, cân nặng và sarcopenia | D190=Định tính/số đo/cấu trúc | E190=Cấu trúc | F190=HIS/EMR + bác sĩ/điều dưỡng | G190=Model 4 – AI MedSafety | H190=Đầu vào
+A191=195.0 | B191=ho_tro_nguoi_cham_soc_medsafety | C191=Khả năng hỗ trợ của người chăm sóc | D191=Định tính/số đo/cấu trúc | E191=Định tính | F191=HIS/EMR + bác sĩ/điều dưỡng | G191=Model 4 – AI MedSafety | H191=Đầu vào
+A192=196.0 | B192=chi_tra_tai_kham_medsafety | C192=Khả năng chi trả và tái khám | D192=Định tính/số đo/cấu trúc | E192=Định tính | F192=HIS/EMR + bác sĩ/điều dưỡng | G192=Model 4 – AI MedSafety | H192=Đầu vào
+A193=197.0 | B193=phat_hien_da_thuoc | C193=Phát hiện đa thuốc và trùng lặp điều trị | D193=Cảnh báo | E193=Đa thuốc; trùng lặp điều trị | F193=AI MedSafety + bác sĩ xác nhận | G193=Model 4 – AI MedSafety | H193=Đầu ra
+A194=198.0 | B194=tuong_tac_thuoc_thuoc | C194=Tương tác thuốc–thuốc | D194=Cảnh báo | E194=Danh sách tương tác + mức độ | F194=AI MedSafety + bác sĩ xác nhận | G194=Model 4 – AI MedSafety | H194=Đầu ra
+A195=199.0 | B195=tuong_tac_thuoc_benh | C195=Tương tác thuốc–bệnh | D195=Cảnh báo | E195=Danh sách + mức độ | F195=AI MedSafety + bác sĩ xác nhận | G195=Model 4 – AI MedSafety | H195=Đầu ra
+A196=200.0 | B196=chong_chi_dinh | C196=Chống chỉ định | D196=Cảnh báo | E196=Danh sách + mức độ | F196=AI MedSafety + bác sĩ xác nhận | G196=Model 4 – AI MedSafety | H196=Đầu ra
+A197=201.0 | B197=sai_lieu | C197=Sai liều | D197=Cảnh báo | E197=Thuốc/liều hiện tại + khuyến nghị | F197=AI MedSafety + bác sĩ xác nhận | G197=Model 4 – AI MedSafety | H197=Đầu ra
+A198=202.0 | B198=thuoc_khong_con_chi_dinh | C198=Thuốc không còn chỉ định rõ ràng | D198=Cảnh báo | E198=Danh sách | F198=AI MedSafety + bác sĩ xác nhận | G198=Model 4 – AI MedSafety | H198=Đầu ra
+A199=203.0 | B199=khuyen_nghi_chinh_lieu | C199=Khuyến nghị chỉnh liều | D199=Khuyến nghị | E199=Theo eGFR; chức năng gan; huyết áp; nhịp tim; cân nặng; frailty | F199=AI MedSafety + bác sĩ xác nhận | G199=Model 4 – AI MedSafety | H199=Đầu ra
+A200=204.0 | B200=canh_bao_nguy_co | C200=Cảnh báo nguy cơ | D200=Đa lựa chọn | E200=Tăng kali máu; Suy thận cấp; Hạ natri máu; Hạ huyết áp tư thế; Nhịp chậm; Block nhĩ thất; Kéo dài QT; Té ngã; Sảng; Mất nước; Hạ đường huyết | F200=AI MedSafety + bác sĩ xác nhận | G200=Model 4 – AI MedSafety | H200=Đầu ra
+A201=205.0 | B201=thuoc_lam_nang_suy_tim | C201=Cảnh báo thuốc làm nặng suy tim | D201=Cảnh báo | E201=NSAID; Thiazolidinedione; Thuốc gây giữ nước; Thuốc ảnh hưởng bất lợi đến co bóp tim trong bối cảnh không phù hợp | F201=AI MedSafety + bác sĩ xác nhận | G201=Model 4 – AI MedSafety | H201=Đầu ra
+A202=206.0 | B202=thuoc_suy_tim_dac_hieu | C202=Cảnh báo đặc hiệu với thuốc suy tim | D202=Cảnh báo | E202=ACEI/ARNI; RAAS inhibitor/MRA/finerenone; SGLT2 inhibitor; Chẹn beta; Digoxin; Lợi tiểu | F202=AI MedSafety + bác sĩ xác nhận | G202=Model 4 – AI MedSafety | H202=Đầu ra
+A203=207.0 | B203=don_gian_hoa_phac_do | C203=Đề xuất đơn giản hóa phác đồ | D203=Khuyến nghị | E203=Giảm số lần dùng thuốc/ngày; lịch dùng thuốc rõ ràng; hướng dẫn người chăm sóc; dạng thuốc phù hợp khả năng nuốt | F203=AI MedSafety + bác sĩ xác nhận | G203=Model 4 – AI MedSafety | H203=Đầu ra
+A204=208.0 | B204=giam_ngung_thuoc | C204=Đề xuất xem xét giảm/ngừng thuốc | D204=Khuyến nghị | E204=Thuốc không còn lợi ích hoặc nguy cơ vượt lợi ích | F204=AI MedSafety + bác sĩ xác nhận | G204=Model 4 – AI MedSafety | H204=Đầu ra
+A205=209.0 | B205=ke_hoach_xet_nghiem_theo_doi | C205=Kế hoạch xét nghiệm và thời điểm theo dõi | D205=Kế hoạch | E205=Xét nghiệm + thời điểm | F205=AI MedSafety + bác sĩ xác nhận | G205=Model 4 – AI MedSafety | H205=Đầu ra
+A206=210.0 | B206=phan_tang_canh_bao | C206=Phân tầng cảnh báo | D206=Một lựa chọn | E206=Nghiêm trọng – xử trí ngay; Quan trọng – cần bác sĩ xác nhận; Theo dõi – giám sát định kỳ | F206=AI MedSafety + bác sĩ xác nhận | G206=Model 4 – AI MedSafety | H206=Đầu ra
+A207=211.0 | B207=xac_nhan_bac_si | C207=Xác nhận quyết định của bác sĩ | D207=Nhị phân + văn bản | E207=Đồng ý; Không đồng ý; Lý do/ghi nhận | F207=AI MedSafety + bác sĩ xác nhận | G207=Model 4 – AI MedSafety | H207=Đầu ra
+SHEET: Danh mục DIM:  ROWS: 9
+A1=Danh mục | B1=Giá trị / Quy ước | C1=Ghi chú
+A2=Giới tính | B2=Nam; Nữ | C2=Theo tài liệu nguồn
+A3=Triệu chứng/dấu hiệu | B3=Có; Không | C3=Có thể bổ sung Chưa đánh giá nếu nhóm dự án yêu cầu
+A4=Stage suy tim | B4=Stage A; Stage B; Stage C; Stage D | C4=Theo Model 1
+A5=Kiểu hình EF | B5=EF giảm; EF bảo tồn; EF cải thiện; Chưa phân loại do thiếu EF | C5=Theo tài liệu nguồn
+A6=Bệnh cảnh | B6=Mới khởi phát; Cấp/mạn; Worsening HF; Decompensated HF; Cải thiện/thuyên giảm; Tiến triển/kháng trị | C6=Theo tài liệu nguồn
+A7=Ưu tiên xét nghiệm | B7=Cấp cứu; Trong 24 giờ; Trong đợt khám hiện tại; Theo dõi định kỳ | C7=Model 2
+A8=Mức cảnh báo | B8=Nghiêm trọng; Quan trọng; Theo dõi | C8=Model 4
+A9=Xác nhận bác sĩ | B9=Đồng ý; Không đồng ý; Lý do/ghi nhận | C9=AI không tự động ngừng thuốc
+SHEET: Ghi chú DIM:  ROWS: 6
+A1=Nội dung | B1=Ghi chú
+A2=Phạm vi | B2=Cấu trúc từ tài liệu SUY TIM (5), gồm 4 model: AI Diagnosis, AI Lab/Test, AI Treatment và AI MedSafety.
+A3=Luồng dữ liệu | B3=Model 2 nhận kết quả từ AI Diagnosis; Model 3 sử dụng dữ liệu lâm sàng và thông tin liên quan; Model 4 sử dụng đơn thuốc và dữ liệu an toàn thuốc.
+A4=Nguồn nhập liệu | B4=Tài liệu nguồn chưa quy định nguồn cho từng trường. Vì vậy cột nguồn trong file là PHÂN LOẠI ĐỀ XUẤT để nhóm dự án rà soát/xác nhận trước khi chốt Data Dictionary chính thức.
+A5=Chuẩn tên biến | B5=Tên biến được chuẩn hóa sang snake_case để thuận tiện triển khai cơ sở dữ liệu/API; nhãn trường và lựa chọn bám nội dung tài liệu.
+A6=Đầu ra AI | B6=Các trường đầu ra được ghi nhận là AI-CDSS; các quyết định điều trị/thuốc cần bác sĩ xác nhận. Tài liệu nêu rõ AI không tự động ngừng thuốc.

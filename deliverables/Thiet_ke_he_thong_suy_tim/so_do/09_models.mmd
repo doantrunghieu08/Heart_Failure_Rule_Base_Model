@@ -1,0 +1,12 @@
+flowchart TD
+  S[Canonical snapshot] --> M1[M1 Diagnosis]
+  S --> M2[M2 Lab/Test]
+  S --> M3[M3 Treatment]
+  S --> M4[M4 MedSafety]
+  M1 -->|Kết quả có provenance| M2
+  M1 -->|Stage và kiểu hình| M3
+  M3 -->|Thuốc dự thảo có cấu trúc| M4
+  M1 --> R[Hợp nhất và bác sĩ rà soát]
+  M2 --> R
+  M3 --> R
+  M4 --> R

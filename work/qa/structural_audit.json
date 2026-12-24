@@ -1,0 +1,12 @@
+﻿{
+    "xml_parts_valid":  10,
+    "tables":  22,
+    "document_images":  15,
+    "dictionary_rows":  206,
+    "coverage_rows":  206,
+    "mapping_rows":  29,
+    "rules":  23,
+    "test_specifications":  40,
+    "word_visual_render":  "NOT_COMPLETED: LibreOffice absent; Word COM unavailable",
+    "software_test_execution":  "NOT_APPLICABLE: design artifacts only"
+}

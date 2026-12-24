@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hf-cdss:canonical-snapshot:1.0",
+  "title": "CanonicalSnapshot proposed v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "snapshot_id",
+    "encounter_id",
+    "revision",
+    "schema_version",
+    "transform_version",
+    "mapping_profile_version",
+    "facts",
+    "medications"
+  ],
+  "properties": {
+    "snapshot_id": {
+      "type": "string"
+    },
+    "encounter_id": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "transform_version": {
+      "type": "string"
+    },
+    "mapping_profile_version": {
+      "type": "string"
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Fact"
+      }
+    },
+    "medications": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Medication"
+      }
+    },
+    "hash": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "Fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "value",
+        "status",
+        "source_ref"
+      ],
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "number",
+            "integer",
+            "string",
+            "boolean",
+            "object",
+            "array",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "KNOWN",
+            "MISSING",
+            "NOT_ASSESSED",
+            "INVALID",
+            "AMBIGUOUS",
+            "CONFLICT",
+            "STALE"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "observed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "source_ref": {
+          "type": "string"
+        },
+        "transform_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "transform_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "clinical_context": {
+          "type": "object"
+        },
+        "verification": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "KNOWN"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Medication": {
+      "type": "object",
+      "required": [
+        "raw_name",
+        "scope",
+        "mapping_status"
+      ],
+      "properties": {
+        "raw_name": {
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "CURRENT",
+            "PLANNED",
+            "HISTORICAL"
+          ]
+        },
+        "mapping_status": {
+          "enum": [
+            "VERIFIED",
+            "UNMAPPED",
+            "AMBIGUOUS"
+          ]
+        },
+        "ingredients": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dose": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "dose_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "route": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "frequency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_dose_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "first_dose_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "source_ref": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

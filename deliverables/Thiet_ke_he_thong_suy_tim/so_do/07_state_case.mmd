@@ -1,0 +1,11 @@
+stateDiagram-v2
+  [*] --> DRAFT
+  DRAFT --> VALIDATED: Validate
+  VALIDATED --> SNAPSHOT: Freeze
+  SNAPSHOT --> RUNNING: Run
+  RUNNING --> RESULT_READY: completed hoặc partial
+  RUNNING --> FAILED: lỗi kỹ thuật
+  RESULT_READY --> REVIEWED: Bác sĩ quyết định
+  RESULT_READY --> SUPERSEDED: sửa dữ liệu
+  REVIEWED --> SUPERSEDED: sửa dữ liệu
+  SUPERSEDED --> DRAFT: revision mới

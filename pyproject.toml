@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hf-rulebase"
+version = "0.2.1"
+description = "Research rule-based heart failure decision support from local source documents"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+hf-rulebase = "hf_rulebase.cli:main"
+hf-workspace = "hf_rulebase.web:main"
+
+[tool.setuptools.packages.find]
+include = ["hf_rulebase*"]
+
+[tool.setuptools.package-data]
+hf_rulebase = ["data/*.json", "web_static/*.html", "web_static/*.css", "web_static/*.js"]

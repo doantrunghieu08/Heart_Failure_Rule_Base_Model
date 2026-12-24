@@ -1,0 +1,17 @@
+sequenceDiagram
+  actor N as Người nhập
+  participant U as Web UI
+  participant A as API
+  participant W as Worker
+  participant D as Kho dữ liệu
+  N->>U: Tải tệp + profile
+  U->>A: POST imports
+  A->>D: Raw và staging
+  A-->>U: Preview + validation
+  N->>U: Xác nhận mapping
+  U->>A: Commit revision và row IDs
+  A->>D: Job trong transaction
+  W->>D: Lease, normalize, snapshot
+  W->>D: Run + trace theo dòng
+  U->>A: Poll trạng thái
+  A-->>U: Kết quả và lỗi

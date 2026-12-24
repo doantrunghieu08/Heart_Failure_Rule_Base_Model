@@ -1,0 +1,9 @@
+flowchart TD
+  U[Web UI] --> A[API / Case / Import / Review]
+  X[Auth và Facility Access] --> A
+  A --> N[Normalization và Feature Registry]
+  N --> O[Orchestrator / Typed Engine]
+  R[Versioned Rule Registry] --> O
+  A --> D[(PostgreSQL)]
+  O --> D
+  A --> F[(Private File Store)]

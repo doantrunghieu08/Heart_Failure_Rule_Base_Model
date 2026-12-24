@@ -1,0 +1,11 @@
+flowchart TD
+  B[Máy trạm bác sĩ] -->|HTTPS| P[Reverse proxy]
+  P --> A[Backend API]
+  subgraph Private_Network[Mạng nội bộ]
+    A --> D[(PostgreSQL)]
+    W[Worker] --> D
+    A --> F[(Private file store)]
+    W --> F
+  end
+  D --> K[(Backup mã hóa)]
+  F --> K

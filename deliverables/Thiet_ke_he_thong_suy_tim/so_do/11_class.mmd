@@ -1,0 +1,18 @@
+classDiagram
+  ImportService --> Normalizer : raw rows
+  Normalizer --> SnapshotService : typed facts
+  SnapshotService --> Orchestrator : immutable snapshot
+  RuleRegistry --> Orchestrator : approved bundle
+  Orchestrator --> RuleEngine : evaluate AST
+  RuleEngine --> ExplanationService : trace
+  Orchestrator --> ReviewService : recommendations
+  class RuleEngine {
+    evaluate(AST, facts)
+  }
+  class SnapshotService {
+    freeze(revision)
+  }
+  class ReviewService {
+    recordDecision()
+    assertCurrentSnapshot()
+  }

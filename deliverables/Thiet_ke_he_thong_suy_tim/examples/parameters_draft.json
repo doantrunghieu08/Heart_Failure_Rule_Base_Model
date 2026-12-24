@@ -1,0 +1,13 @@
+{
+  "version": "S1-transcription-draft",
+  "execution_enabled": false,
+  "parameters": {
+    "ef_hfref_max": {
+      "value": 40,
+      "unit": "%",
+      "source_ref": "S1 Luật 1.5",
+      "approval_status": "PENDING"
+    }
+  },
+  "note": "Minh họa cấu trúc, chưa phê duyệt lâm sàng. Registry resolver phải ánh xạ sieu_am_tim_ef.ef tới echo.ef."
+}

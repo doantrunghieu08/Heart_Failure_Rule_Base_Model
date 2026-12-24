@@ -1,0 +1,89 @@
+{
+  "synthetic": true,
+  "not_engine_execution": true,
+  "description": "Ca giả lập để minh họa định dạng; không sao chép bệnh nhân S3.",
+  "snapshot": {
+    "snapshot_id": "SNAP-SYNTHETIC-001",
+    "encounter_id": "ENC-SYNTHETIC-001",
+    "revision": 1,
+    "schema_version": "1.0-proposed",
+    "transform_version": "normalize-1",
+    "mapping_profile_version": "manual-1",
+    "facts": [
+      {
+        "key": "tuoi",
+        "value": 67,
+        "status": "KNOWN",
+        "source_ref": "manual:synthetic:tuoi",
+        "unit": "year",
+        "observed_at": null
+      },
+      {
+        "key": "sieu_am_tim_ef",
+        "value": null,
+        "status": "NOT_ASSESSED",
+        "source_ref": "manual:synthetic:ef",
+        "unit": "%",
+        "observed_at": null
+      },
+      {
+        "key": "labs.potassium",
+        "value": null,
+        "status": "MISSING",
+        "source_ref": "manual:synthetic:k",
+        "unit": null,
+        "observed_at": null
+      }
+    ],
+    "medications": []
+  },
+  "response_shape_example": {
+    "run_id": "RUN-SYNTHETIC-001",
+    "snapshot_id": "SNAP-SYNTHETIC-001",
+    "status": "PARTIAL",
+    "versions": {
+      "schema": "1.0-proposed",
+      "ruleset": "draft-1",
+      "engine": "design-only"
+    },
+    "model_results": [
+      {
+        "model_id": 1,
+        "status": "INSUFFICIENT_DATA",
+        "outputs": [
+          {
+            "key": "kieu_hinh_ef",
+            "value": null,
+            "status": "INSUFFICIENT_DATA",
+            "missing_fields": [
+              "sieu_am_tim_ef",
+              "ext.hf_confirmed"
+            ]
+          },
+          {
+            "key": "du_bao_tu_vong",
+            "value": null,
+            "status": "NOT_IMPLEMENTED",
+            "reason": "Không có công thức trong 23 luật S1"
+          }
+        ]
+      }
+    ],
+    "rule_evaluations": [
+      {
+        "rule_id": "1.5",
+        "result": "DISABLED",
+        "reason": "Chưa phê duyệt lâm sàng",
+        "source_ref": "S1 Luật 1.5"
+      }
+    ],
+    "alerts": [],
+    "coverage": {
+      "note": "Danh sách alerts rỗng không xác nhận an toàn; đây là ví dụ thiết kế."
+    },
+    "missing_fields": [
+      "sieu_am_tim_ef"
+    ],
+    "review_state": "PENDING"
+  }
+}
